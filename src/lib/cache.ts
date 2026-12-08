@@ -115,9 +115,17 @@ export const cacheEvents: EventMap = {
     const paths: string[] = [];
     for (const lang of langs) {
       paths.push(...(await indexPages(lang)));
-      if (!slug) continue;
-
       const p = prefix(lang);
+      // No article named: the panel's "Seiten-Cache neu bauen", which promises
+      // every page from the stored articles. Index pages alone would leave a
+      // body changed outside the editor stale until that article is saved.
+      if (!slug) {
+        for (const post of await corpus(lang)) {
+          paths.push(`${p}/${post.slug}`, `${p}/${post.slug}/print`, ...taxonomyPages(post, lang));
+        }
+        continue;
+      }
+
       paths.push(`${p}/${slug}`, `${p}/${slug}/print`, `/og/${lang}/${slug}.png`);
 
       const post = (await corpus(lang)).find((candidate) => candidate.slug === slug);

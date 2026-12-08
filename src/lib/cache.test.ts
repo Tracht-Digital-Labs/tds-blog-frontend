@@ -76,6 +76,17 @@ describe("cacheEvents", () => {
     expect(result).toContain("/en/astro-schnell");
   });
 
+  it("rebuilds every article when the event names none (the panel's page-cache rebuild)", async () => {
+    // A body changed outside the editor (a migration) stays stale otherwise:
+    // the slugless event used to rebuild only the index pages.
+    const result = await paths([{ type: "post", lang: "de" }]);
+
+    expect(result).toContain("/astro-schnell");
+    expect(result).toContain("/zweiter/print");
+    expect(result).toContain("/kategorie/technik-handwerk");
+    expect(result).toContain("/");
+  });
+
   it("skips taxonomy for an article it cannot find", async () => {
     const result = await paths([{ type: "post", id: "gibt-es-nicht", lang: "de" }]);
     // The article's own paths are still rebuilt — the corpus may simply be
