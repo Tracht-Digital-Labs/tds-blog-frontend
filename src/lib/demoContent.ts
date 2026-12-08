@@ -48,7 +48,7 @@ const DEMO_AUTHOR = {
   name: "Julian Tracht",
   slug: "julian-tracht",
   avatarUrl: null,
-  bio: "Freier Entwickler aus Schwarzenbek bei Hamburg. Baut Websites, Webshops und individuelle Werkzeuge für Selbstständige, kleine Unternehmen und lokale Betriebe.",
+  bio: "Freier Entwickler mit Sitz in Schwarzenbek bei Hamburg. Baut Websites, Webshops und individuelle Werkzeuge für Selbstständige, kleine Unternehmen und lokale Betriebe.",
 };
 
 const day = 86_400_000;

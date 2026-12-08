@@ -51,7 +51,7 @@ export const LABELS: Record<"de" | "en", ArticleLabels> = {
     machine: "Automatisch übersetzt, das Original ist auf Englisch verfasst.",
     contactHead: "Zusammenarbeiten",
     contactLead:
-      "Ich baue Websites, Webshops und individuelle Lösungen für Selbstständige, kleine Unternehmen und lokale Betriebe, aus Schwarzenbek bei Hamburg.",
+      "Ich entwickle Websites, Onlineshops und individuelle Lösungen für Selbstständige sowie kleine und mittlere Unternehmen, mit Sitz in Schwarzenbek bei Hamburg.",
     contactCta: "Unverbindlich anfragen",
   },
   en: {
@@ -78,7 +78,7 @@ export const LABELS: Record<"de" | "en", ArticleLabels> = {
     machine: "Machine-translated, the original is written in German.",
     contactHead: "Work together",
     contactLead:
-      "I build websites, online shops and custom solutions for freelancers, small companies and local businesses, from Schwarzenbek near Hamburg.",
+      "I build websites, online shops and custom solutions for freelancers and small and mid-sized businesses, based in Schwarzenbek near Hamburg.",
     contactCta: "Get in touch",
   },
 };
