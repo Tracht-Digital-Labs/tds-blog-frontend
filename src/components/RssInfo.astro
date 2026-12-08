@@ -36,6 +36,7 @@ const t =
         programsHead: "Empfohlene RSS-Programme",
         programsHint: "Kostenlose und bezahlte Reader für jedes Gerät, wähle eines aus und trage die Feed-Adresse oben ein.",
         feedlyCta: "Direkt in Feedly abonnieren",
+        newTab: "öffnet in neuem Tab",
         rawHead: "Lieber der rohe Feed?",
         rawBody: "Die Feed-Datei selbst liegt unter",
       }
@@ -54,6 +55,7 @@ const t =
         programsHead: "Recommended RSS programs",
         programsHint: "Free and paid readers for every device, pick one and add the feed address above.",
         feedlyCta: "Subscribe in Feedly",
+        newTab: "opens in a new tab",
         rawHead: "Prefer the raw feed?",
         rawBody: "The feed file itself lives at",
       };
@@ -148,7 +150,7 @@ const programs = [
       {programs.map((p) => (
         <li class="list-none">
           <a href={p.href} target="_blank" rel="noopener noreferrer" class="topic-card">
-            <h3 class="topic-title">{p.name}</h3>
+            <h3 class="topic-title">{p.name}<span class="sr-only"> ({t.newTab})</span></h3>
             <p class="topic-desc">{p.desc}</p>
           </a>
         </li>
@@ -161,7 +163,7 @@ const programs = [
         rel="noopener noreferrer"
         class="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold no-underline"
         style="background: var(--color-accent); color: #fff;"
-      >{t.feedlyCta} →</a>
+      >{t.feedlyCta}<span class="sr-only"> ({t.newTab})</span><span aria-hidden="true"> →</span></a>
     </p>
   </div>
 </section>

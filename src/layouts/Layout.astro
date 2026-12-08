@@ -326,9 +326,12 @@ const showConsent =
     <script is:inline type="speculationrules" set:html={speculationRules(["/og/", "/rss"])} />
   </head>
   <body data-bare={bare ? "" : undefined}>
-    <a href="#main" class="absolute -top-full left-0 z-50 px-6 py-3 bg-[var(--color-surface-navy)] text-white text-sm font-semibold focus:top-0 transition-all">
-      {lang === "de" ? "Zum Inhalt springen" : "Skip to content"}
-    </a>
+    {/* Not on a bare page (print view): it has no #main to skip to. */}
+    {!bare && (
+      <a href="#main" class="absolute -top-full left-0 z-50 px-6 py-3 bg-[var(--color-surface-navy)] text-white text-sm font-semibold focus:top-0 motion-safe:transition-[top]">
+        {lang === "de" ? "Zum Inhalt springen" : "Skip to content"}
+      </a>
+    )}
     {
       bare ? (
         <slot />
