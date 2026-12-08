@@ -74,3 +74,11 @@ the renderer from a runtime island. `npm run og:smoke` after changes; `npm run o
 - **One-article tag pages are `noindex`** (2026-10-19, `src/lib/tagIndexing.ts`, `MIN_INDEXED_TAG_POSTS = 2`): they
   still answer, but stay out of the sitemap and are never another tag page's hreflang alternate. A tag without a
   counterpart in the other tree has no hreflang by design; the audit's "no hreflang" warning on those is expected.
+
+
+## IndexNow
+
+`npm run indexnow` tells Bing and the other IndexNow engines which URLs changed; Bing also feeds Copilot and ChatGPT
+search. It walks the live `sitemap-index.xml` into every child sitemap. Key: the one `public/<32 hex>.txt` that contains
+its own name (public by design; a test holds that there is exactly one). Manual on purpose, never in build or release:
+run it after a deploy, `-- --dry-run` first.
