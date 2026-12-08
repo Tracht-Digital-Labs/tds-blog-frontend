@@ -174,7 +174,7 @@ const SEEDS: DemoSeed[] = [
         "Eine Tabelle trägt erstaunlich weit. An drei Punkten kippt sie zuverlässig. Woran Sie diese erkennen und wie der Umstieg ohne Abtippen gelingt.",
       tags: "excel,werkzeuge,auswertung",
       body: [
-        "Excel bekommt zu Unrecht einen schlechten Ruf. Eine Tabelle ist sofort verfügbar, kostet nichts extra, jeder kann sie bedienen, und für erstaunlich viele Aufgaben ist sie schlicht die richtige Antwort. Ich habe schon Kunden davon abgeraten, eine gut funktionierende Tabelle zu ersetzen.",
+        "Excel bekommt zu Unrecht einen schlechten Ruf. Eine Tabelle ist sofort verfügbar, kostet nichts extra, jeder kann sie bedienen, und für erstaunlich viele Aufgaben ist sie schlicht die richtige Antwort. Es kam schon vor, dass ich Kunden davon abgeraten habe, eine gut funktionierende Tabelle zu ersetzen.",
         "Es gibt aber drei Punkte, an denen eine Tabelle zuverlässig kippt. Wenn Sie zwei davon erreicht haben, wird ein eigenes Werkzeug meistens billiger, nicht in der Anschaffung, sondern über das Jahr gerechnet.",
         "## Kipppunkt 1: Mehr als eine Person arbeitet daran",
         "Sobald zwei Leute gleichzeitig hineinschreiben, beginnt die bekannte Kette aus `Preise_final.xlsx` und `Preise_final_neu_Mai.xlsx`. Das eigentliche Problem ist nicht die gleichzeitige Bearbeitung, sondern dass niemand mehr sicher sagen kann, **welche Datei die richtige ist**.",
