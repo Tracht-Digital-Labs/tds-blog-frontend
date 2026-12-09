@@ -60,8 +60,8 @@ passes `onePerSlug(posts, lang)`, one entry per article in the page's language.
   restore sits in `Layout.astro` as the first child of `#page-shift` (a script beside the `<aside>` ran too early).
 - **Sections and TOC** (`src/lib/sections.ts`; `blockSections.ts` for block posts): article HTML is split at h2 into
   collapsible sections with a scrollspy TOC (only with ≥ 2 sections). The TOC is a fixed rail on the right edge
-  (`right: 14px`, z-30); the shell reserves `--toc-w`. Expanded, rows rest faint and small and rise on
-  `:hover` / `:focus-within`; the in-view row stays legible. Collapsible to a tick rail (`reader_toc`, pre-paint restore);
+  (`right: 14px`, z-30); the shell reserves `--toc-w`. Expanded, rows rest small (never dimmed: contrast) and
+  grow on `:hover` / `:focus-within`; the in-view row stays full size. Collapsible to a tick rail (`reader_toc`, pre-paint restore);
   collapsed labels show only on hover/focus of a tick. It fades out (`.rail-off`) past the article column.
 - **Back control:** one arrow (`.back-rail`) directly left of the heading (`.title-row`), hanging into the margin on lg+.
 - **The reading column is window-centred on sidebar pages** and never moves when a rail folds
