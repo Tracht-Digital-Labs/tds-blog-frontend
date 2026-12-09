@@ -12,6 +12,7 @@
     "og:smoke": "tsx scripts/og-smoke.ts",
     "og:default": "tsx scripts/og-default.ts",
     "audit:geo": "tds-geo-audit",
+    "audit:a11y": "tds-a11y-audit",
     "test": "vitest",
     "test:run": "vitest run",
     "postbuild": "node node_modules/@tracht-digital-labs/tds-shared/scripts/pack-release.mjs",
@@ -43,7 +44,9 @@
     "@types/node": "^26.2.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
+    "axe-core": "^4.14.1",
     "jsdom": "^30.0.1",
+    "playwright-core": "^1.62.1",
     "satori": "^0.33.4",
     "tsx": "^4.22.3",
     "vitest": "^4.1.11"

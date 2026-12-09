@@ -8,6 +8,9 @@ npm run test:run       # vitest
 npm run build          # dist/ + release/
 npm run og:smoke
 npm run audit:geo -- <url>
+npm run audit:a11y -- <url> <paths> [--widths 1280,390]
+                       # axe WCAG 2.2 AA, light + dark, reduced motion (tds-a11y-audit); CI runs it
+                       # against the dev server in demo mode, so a new violation fails the build
 ```
 
 ## Running the cache locally
