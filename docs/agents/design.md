@@ -58,7 +58,7 @@ Nothing sits on white:
 
 Every post card, list row, "Für dich" tile and the hero cover carries `book book--1…5` (`src/lib/book.ts`): a spine and
 a page block whose thickness follows `readingMinutes` (blog-cms ≥ 0.3.0). The page block is drawn as 1 px paper/edge
-lines (box-shadow as a drawing tool, no cast shadow behind it). Book grids are `.jnl-shelf` (real gaps). Without a length: neutral level 2 and
+lines (box-shadow as a drawing tool, no cast shadow behind it). Book grids are `.jnl-shelf` (real gaps, at most three a row). Without a length: neutral level 2 and
 no label, never an invented page count.
 
 ## Fluid layout

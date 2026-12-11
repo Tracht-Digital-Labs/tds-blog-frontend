@@ -17,6 +17,8 @@ export interface ArticleLabels {
   print: string;
   tools: string;
   zoomIn: string;
+  toDark: string;
+  toLight: string;
   zoomOut: string;
   focus: string;
   focusTitle: string;
@@ -45,6 +47,8 @@ export const LABELS: Record<"de" | "en", ArticleLabels> = {
     print: "Drucken",
     tools: "Lesewerkzeuge",
     zoomIn: "Text vergrößern",
+    toDark: "Auf Dunkel umschalten",
+    toLight: "Auf Hell umschalten",
     zoomOut: "Text verkleinern",
     focus: "Fokusmodus",
     focusTitle: "Fokusmodus (Taste F)",
@@ -72,6 +76,8 @@ export const LABELS: Record<"de" | "en", ArticleLabels> = {
     print: "Print",
     tools: "Reading tools",
     zoomIn: "Larger text",
+    toDark: "Switch to dark mode",
+    toLight: "Switch to light mode",
     zoomOut: "Smaller text",
     focus: "Focus mode",
     focusTitle: "Focus mode (press F)",

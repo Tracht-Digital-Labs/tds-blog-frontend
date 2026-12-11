@@ -64,3 +64,21 @@ describe("article widths", () => {
     expect(read("components", "article", "ArticleHeader.astro")).toContain('class="article-header ');
   });
 });
+
+describe("article chrome", () => {
+  it("puts the theme toggle with the reading tools, not in the sidebar", () => {
+    expect(read("components", "article", "ReaderTools.astro")).toContain("themeToggleMarkup(");
+    expect(read("components", "ArticleSidebar.astro")).not.toContain("themeToggleMarkup");
+  });
+
+  it("clips the sidebar's open content while it slides instead of reflowing it", () => {
+    expect(css).toMatch(/\.blog-sidebar\s*\{[^}]*overflow:\s*hidden/);
+    expect(css).toMatch(/\.blog-sidebar > \.sidebar-hide-collapsed\s*\{[^}]*width:\s*calc\(264px - 2rem\)/);
+  });
+});
+
+describe("article shelves", () => {
+  it("show at most three books a row", () => {
+    expect(css).toMatch(/\.tds-grid-auto\.jnl-mosaic\.jnl-shelf\s*\{[^}]*\(100% - 2 \* var\(--shelf-gap\)\) \/ 3/);
+  });
+});

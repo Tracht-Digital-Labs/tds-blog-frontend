@@ -22,7 +22,10 @@
 }
 .reader-tools:hover,
 .reader-tools:focus-within { opacity: 1; }
-.reader-tool {
+/* The shared theme toggle (round, Tailwind-sized) takes the tools' square look. */
+.reader-tool,
+.reader-tools .tds-theme-toggle {
+  border-radius: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -37,7 +40,9 @@
   transition: color 160ms ease, background-color 160ms ease;
 }
 .reader-tool:hover,
-.reader-tool:focus-visible {
+.reader-tool:focus-visible,
+.reader-tools .tds-theme-toggle:hover,
+.reader-tools .tds-theme-toggle:focus-visible {
   color: var(--color-ink);
   background: var(--jnl-tile-hover);
 }
@@ -79,8 +84,18 @@
   display: none;
   flex-direction: column;
   padding: 1.25rem 1rem;
+  overflow: hidden;
   transition: width 320ms ease, padding 320ms ease;
 }
+/* While the width animates, the open content keeps the open width and the
+   aside clips it, like a drawer sliding out. It used to reflow line by line
+   into the narrowing rail, wrapping and squeezing every label (2026-12-12). */
+.blog-sidebar > .sidebar-hide-collapsed {
+  flex-shrink: 0;
+  width: calc(264px - 2rem);
+}
+.blog-sidebar > nav.sidebar-hide-collapsed { flex-shrink: 1; }
+.blog-sidebar .sidebar-head > .sidebar-hide-collapsed { white-space: nowrap; }
 /* Sidebar width as a variable so the back-rail + column-centering can follow
    the expand/collapse without duplicated breakpoints. */
 .with-sidebar { --nav-w: 264px; }

@@ -1,8 +1,10 @@
 ---
+import { themeToggleMarkup } from "@tracht-digital-labs/tds-shared/dom";
 import type { ArticleLabels } from "./labels";
 
 /**
- * The floating reading tools: zoom, focus mode, print. A zero-height sticky
+ * The floating reading tools: zoom, focus mode, print, light/dark. The theme
+ * toggle lives here on article pages (the sidebar carries none); Layout wires it. A zero-height sticky
  * anchor: on lg+ the bar hangs in the left margin of the text and travels with
  * it until the article ends; below lg it is a small fixed cluster bottom-right.
  * Faint until hovered or focused, so it never competes with the text.
@@ -46,5 +48,6 @@ const { printHref, labels } = Astro.props;
         <path d="M6 14h12v8H6z"></path>
       </svg>
     </a>
+    <Fragment set:html={themeToggleMarkup({ labelToDark: labels.toDark, labelToLight: labels.toLight })} />
   </div>
 </div>
