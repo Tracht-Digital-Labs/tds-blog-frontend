@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { countHighlights, highlightRange, paginate, removeHighlights } from "./printPaginate";
+import { countHighlights, highlightRange, paginate, recolorHighlight, removeHighlights } from "./printPaginate";
 import { LABELS } from "./print/labels";
 import {
   DEFAULTS,
   FITS,
   FONT_SIZES,
   FS_KEY,
+  MARK_COLORS,
+  MARK_KEY,
   META_KEY,
   ORDER,
   PAGE_NAME,
@@ -14,6 +16,7 @@ import {
   type Fit,
   type Fs,
   type Key,
+  type MarkColor,
   type Size,
 } from "./print/options";
 import { fitScale, pageRule } from "./print/sheet";
@@ -32,7 +35,8 @@ import { fitScale, pageRule } from "./print/sheet";
  *     paper size in mm and are scaled to the screen with CSS `zoom`.
  *   • Highlighter — select text and press "Markieren" in the bar that appears
  *     (any device), or switch marker mode on to mark on mouse release. A tap
- *     on a highlight offers to remove it. Highlights are in-DOM and print.
+ *     on a highlight offers to recolour or remove it. Four colours; the chosen
+ *     one persists. Highlights are in-DOM and print.
  *   • Meta visibility — each switch flips a `hide-<key>` class on `#print-root`.
  *
  * The article body is baked server-side; this only flips visibility / sizing.
@@ -62,6 +66,7 @@ export default function PrintControls({
   const [fit, setFit] = useState<Fit>("width");
   const [open, setOpen] = useState(false);
   const [marking, setMarking] = useState(false);
+  const [color, setColor] = useState<MarkColor>("yellow");
   const [markCount, setMarkCount] = useState(0);
   const [selBar, setSelBar] = useState<SelBar>(null);
   const [scale, setScale] = useState(1);
@@ -94,6 +99,12 @@ export default function PrintControls({
     try {
       const f = localStorage.getItem(FS_KEY) as Fs | null;
       if (f && FONT_SIZES.includes(f)) setFs(f);
+    } catch {
+      /* storage disabled */
+    }
+    try {
+      const c = localStorage.getItem(MARK_KEY) as MarkColor | null;
+      if (c && MARK_COLORS.includes(c)) setColor(c);
     } catch {
       /* storage disabled */
     }
@@ -159,6 +170,14 @@ export default function PrintControls({
       window.removeEventListener("resize", apply);
     };
   }, [size, fit]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(MARK_KEY, color);
+    } catch {
+      /* storage disabled */
+    }
+  }, [color]);
 
   // Font size → #print-root class (drives --print-fs).
   useEffect(() => {
@@ -240,7 +259,7 @@ export default function PrintControls({
       if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
       const range = sel.getRangeAt(0);
       if (!el.contains(range.commonAncestorContainer)) return;
-      highlightRange(range, el);
+      highlightRange(range, el, color);
       sel.removeAllRanges();
       rangeRef.current = null;
       setSelBar(null);
@@ -248,13 +267,13 @@ export default function PrintControls({
     };
     document.addEventListener("pointerup", onUp);
     return () => document.removeEventListener("pointerup", onUp);
-  }, [marking]);
+  }, [marking, color]);
 
   const markSelection = () => {
     const el = root();
     const range = rangeRef.current;
     if (!el || !range) return;
-    highlightRange(range, el);
+    highlightRange(range, el, color);
     window.getSelection()?.removeAllRanges();
     rangeRef.current = null;
     setSelBar(null);
@@ -266,6 +285,13 @@ export default function PrintControls({
     if (el) removeHighlights(mark, el);
     setSelBar(null);
     countMarks();
+  };
+
+  const recolor = (mark: Element, next: MarkColor) => {
+    const el = root();
+    if (el) recolorHighlight(mark, next, el);
+    setColor(next);
+    setSelBar(null);
   };
 
   const clearMarks = () => {
@@ -295,6 +321,25 @@ export default function PrintControls({
           </button>
         ))}
       </div>
+    </div>
+  );
+
+  const swatches = (pick: (c: MarkColor) => void, current: MarkColor | null, label: (c: MarkColor) => string) => (
+    <div className="print-swatches" role="group" aria-label={t.markColor}>
+      {MARK_COLORS.map((c) => (
+        <button
+          key={c}
+          type="button"
+          className="print-swatch cursor-pointer"
+          data-color={c}
+          aria-pressed={current === c}
+          aria-label={label(c)}
+          title={t.colors[c]}
+          onPointerDown={keepSelection}
+          onMouseDown={keepSelection}
+          onClick={() => pick(c)}
+        />
+      ))}
     </div>
   );
 
@@ -370,9 +415,12 @@ export default function PrintControls({
         {/* The marker last: a tool for working on the sheet, not a setting. */}
         <div className="print-mark-row">
           <p className="print-mark-hint">{t.markHint}</p>
+          <p className="print-controls-title print-mark-label">{t.markColor}</p>
+          {swatches(setColor, color, (c) => t.colors[c])}
           <button
             type="button"
             className={`print-action print-mark-mode cursor-pointer${marking ? " on" : ""}`}
+            data-color={color}
             aria-pressed={marking}
             onClick={() => setMarking((m) => !m)}
           >
@@ -394,23 +442,34 @@ export default function PrintControls({
       {selBar && (
         <div className="print-selbar" role="toolbar" aria-label={t.mark}>
           {selBar.kind === "mark" ? (
-            <button
-              type="button"
-              className="print-selbar-btn is-mark cursor-pointer"
-              onPointerDown={keepSelection}
-              onMouseDown={keepSelection}
-              onClick={markSelection}
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 20h9" />
-                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
-              </svg>
-              {t.mark}
-            </button>
+            <>
+              {swatches(setColor, color, (c) => t.colors[c])}
+              <button
+                type="button"
+                className="print-selbar-btn is-mark cursor-pointer"
+                data-color={color}
+                onPointerDown={keepSelection}
+                onMouseDown={keepSelection}
+                onClick={markSelection}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 20h9" />
+                  <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                </svg>
+                {t.mark}
+              </button>
+            </>
           ) : (
-            <button type="button" className="print-selbar-btn cursor-pointer" onClick={() => unmark(selBar.mark)}>
-              {t.unmark}
-            </button>
+            <>
+              {swatches(
+                (c) => recolor(selBar.mark, c),
+                ((selBar.mark as HTMLElement).dataset.color as MarkColor | undefined) ?? "yellow",
+                (c) => t.recolor(t.colors[c]),
+              )}
+              <button type="button" className="print-selbar-btn cursor-pointer" onClick={() => unmark(selBar.mark)}>
+                {t.unmark}
+              </button>
+            </>
           )}
         </div>
       )}

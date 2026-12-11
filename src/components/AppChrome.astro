@@ -23,19 +23,18 @@ import { bookLabel } from "~/lib/book";
 
 interface Props {
   lang: "de" | "en";
-  /** The other language's version of this page (or its home). */
-  altHref: string;
+  /** This page and its twin, from Layout. */
+  langHrefs: { de: string; en: string };
   /** Article pages: the reading rows (text size, focus, print) in "Mehr". */
   reader?: { printHref: string } | null;
   /** Article pages with ≥2 sections: an "Inhalt" tab. */
   hasToc?: boolean;
 }
 
-const { lang, altHref, reader = null, hasToc = false } = Astro.props;
+const { lang, langHrefs, reader = null, hasToc = false } = Astro.props;
 const de = lang === "de";
 const home = de ? "/" : "/en/";
 const pfx = de ? "" : "/en";
-const path = Astro.url.pathname;
 const labels = entdeckenLabels(lang);
 const { categories, topTags } = await getTaxonomy(lang);
 let posts: Awaited<ReturnType<typeof corpus>> = [];
@@ -71,8 +70,6 @@ const t = de
       elsewhere: "More from Tracht Digital", cta: "Get in touch",
       count: (n: number) => (n === 1 ? "1 post" : `${n} posts`),
     };
-const deHref = de ? path : altHref;
-const enHref = de ? altHref : path;
 ---
 
 <nav class="tds-tabbar" id="app-tabbar" aria-label={t.tabs}>
@@ -226,8 +223,8 @@ const enHref = de ? altHref : path;
     <div class="tds-tabpage__section">
       <p class="tds-sheet-heading">{t.language}</p>
       <div class="tds-segmented" role="group" aria-label={t.language}>
-        <a class="tds-segmented__option" href={deHref} data-locale-link="de" hreflang="de" aria-current={de ? "true" : undefined}>Deutsch</a>
-        <a class="tds-segmented__option" href={enHref} data-locale-link="en" hreflang="en" aria-current={!de ? "true" : undefined}>English</a>
+        <a class="tds-segmented__option" href={langHrefs.de} data-locale-link="de" hreflang="de" aria-current={de ? "true" : undefined}>Deutsch</a>
+        <a class="tds-segmented__option" href={langHrefs.en} data-locale-link="en" hreflang="en" aria-current={!de ? "true" : undefined}>English</a>
       </div>
     </div>
 

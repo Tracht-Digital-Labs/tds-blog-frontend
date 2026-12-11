@@ -181,9 +181,10 @@ const jsonLd = [
     {showToc && <ArticleToc sections={sections} labels={labels} />}
 
     <article class="article-col">
-      {/* The reading frame: header + body at a reading measure (~70
-          characters), scaled as one by the reader's zoom. Everything after it
-          (contact, author, related, prev/next) keeps the normal column. */}
+      {/* The reading frame: header + body, scaled as one by the reader's zoom.
+          Its text runs at a reading measure (~70 characters), its pictures and
+          everything after it (contact, author, related, prev/next) at the
+          column's full width (article.css). */}
       <div class="article-read">
         <div class="article-zoom">
           <ArticleHeader
@@ -206,12 +207,12 @@ const jsonLd = [
               src={explicitCover}
               alt={cover?.alt ?? post.title}
               srcset={cover?.srcSet}
-              sizes="(min-width: 64rem) 65vw, 100vw"
+              sizes="(min-width: 64rem) 82rem, 100vw"
               width={cover?.width ?? 1440}
               height={cover?.height ?? 960}
               loading="eager"
               decoding="async"
-              class="w-full aspect-[3/2] object-cover mb-7"
+              class="article-cover w-full aspect-[3/2] object-cover mb-7"
             />
           )}
         </div>

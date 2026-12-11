@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { MM_TO_PX, PAGE_MM, SHEET_EXTRA, fitScale, pageRule } from "./sheet";
 
-/** The sheet on screen: A4 is 210 × 297 mm plus the shadow's air. */
+/** The sheet on screen: A4 is 210 × 297 mm plus the outline's air. */
 const a4 = { w: 210 * MM_TO_PX + SHEET_EXTRA, h: 297 * MM_TO_PX + SHEET_EXTRA };
 
 describe("the preview's scale", () => {

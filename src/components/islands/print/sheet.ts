@@ -11,8 +11,8 @@ import { PAGE_NAME, type Fit, type Size } from "./options";
 export const PAGE_MM: Record<Size, [number, number]> = { a5: [148, 210], a4: [210, 297], a3: [297, 420] };
 export const MM_TO_PX = 96 / 25.4;
 export const PAGE_MARGIN = "16mm"; // Seitenabstand — mirrored by .print-page padding.
-/** The sheet's hard offset on screen (8px) plus a little air. */
-export const SHEET_EXTRA = 12;
+/** The sheet's 1px outline on both sides, plus a little air. */
+export const SHEET_EXTRA = 4;
 
 /** The `@page` rule for real print and PDF: size, margin, and the page number in the bottom margin. */
 export function pageRule(size: Size, pageNoCss: string): string {

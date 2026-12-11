@@ -155,33 +155,16 @@ a.topic-card:focus-visible {
   max-width: var(--tds-shell-article);
   margin-inline: auto;
 }
-.article-col {
-  max-width: var(--tds-shell-prose);
-  margin-inline: auto;
-}
-
-/* .tds-prose caps itself at --tds-measure (65ch) but ships no margin-inline,
-   so once the measure is NARROWER than the column the paragraphs would sit
-   left while the heading, lede, author box and prev/next still span the full
-   width — a ragged right edge aligned to nothing.
-   Measured, that is not the case today: 65ch resolves to ~809px in Plus
-   Jakarta Sans at 17px (a `ch` here is ~12.4px, not the ~8.5px a Lato-based
-   estimate suggests), so the measure sits just outside the 48rem column and
-   never binds. This rule is therefore currently a no-op — kept because it
-   stops being one the moment the column or the measure moves, and because the
-   failure it prevents is a silent one. */
-.article-col .tds-prose {
-  margin-inline: auto;
-}
-
-/* The reading frame: title, lede and body run at a reading measure, not at
-   the 48rem column. 48rem set ~87 characters per line at the lg prose size
-   (19px); 38rem sets ~70, inside the 60–75 a long text reads best at. The
-   panels after the article (contact, author, related, prev/next) stay on the
-   wider `.article-col`. The reader's zoom (`--reader-zoom` on <html>, set by
-   the floating buttons) scales the frame as a whole with CSS `zoom`, so a
-   larger text keeps the same characters per line instead of wrapping more —
-   and the frame's own width grows with it, capped by whatever is available. */
+/* Two widths (2026-12-11). The article runs at the page's normal width
+   (`.article-col`, the shell's article token): the panels after the text
+   (contact, author, products, related, tags, prev/next) and every picture in
+   the text use all of it. Only TEXT sits at the reading measure: 38rem sets
+   ~70 characters per line at the lg prose size (19px), inside the 60–75 a
+   long text reads best at. So the reading frame (`.article-read`) is as wide
+   as the column, and its text blocks cap themselves at `--read-w` and centre.
+   The reader's zoom (`--reader-zoom` on <html>, set by the floating buttons)
+   scales the frame with CSS `zoom`; a length inside a zoomed box scales with
+   it, so a larger text keeps the same characters per line. */
 .article-shell {
   --read-w: 38rem;
   --toc-reserve: var(--tds-gutter);
@@ -189,12 +172,33 @@ a.topic-card:focus-visible {
 .article-shell.has-toc { --toc-reserve: calc(var(--toc-w) + 1.75rem); }
 .article-shell.has-toc.toc-collapsed { --toc-reserve: 4.5rem; }
 .article-col {
-  max-width: max(var(--tds-shell-prose), calc(var(--read-w) * var(--reader-zoom, 1)));
+  max-width: var(--tds-shell-article);
+  margin-inline: auto;
 }
 .article-read {
   position: relative;
-  max-width: calc(var(--read-w) * var(--reader-zoom, 1));
+}
+/* Text at the measure: section headings, product embeds and ad slots, and
+   each block of prose. The header (category, title, author), a picture alone
+   in a paragraph, a figure and the cover keep the full width; the header's
+   lede keeps a readable line within it. `.tds-prose` caps itself at
+   --tds-measure (65ch); here its blocks carry the measure instead. */
+.article-zoom .tds-prose {
+  max-width: none;
+}
+.article-zoom > :not(.tds-prose, .article-sec, .article-cover, .article-header),
+.article-zoom .article-sec h2,
+.article-zoom .sec-body-inner > :not(.tds-prose),
+.article-zoom .tds-prose > :not(figure, p:has(> img:only-child), p:has(> a:only-child > img:only-child)) {
+  max-width: var(--read-w);
   margin-inline: auto;
+}
+.article-header .lead {
+  max-width: var(--tds-shell-prose);
+}
+.article-zoom .tds-prose > :is(figure, p:has(> img:only-child), p:has(> a:only-child > img:only-child)) img {
+  width: 100%;
+  height: auto;
 }
 .article-zoom { zoom: var(--reader-zoom, 1); }
 

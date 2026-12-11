@@ -18,7 +18,7 @@
  *    `zoom`, and text laid out at 42 % wraps (and so breaks pages) a little
  *    differently from the paper. `paginate` lifts the zoom while it measures.
  *  - A heading never ends a page. It moves to the next page with the block it
- *    introduces — the printer would do the same (`break-after: avoid`), and a
+ *    introduces (a run of headings moves together) — the printer would do the same (`break-after: avoid`), and a
  *    preview that did not would break pages one block earlier than the paper.
  */
 
@@ -70,7 +70,15 @@ export function paginate(root: HTMLElement, pageLabel: (n: number, total: number
     prose = null;
     onPage = [];
   };
-  const overflows = () => inner.scrollHeight > inner.clientHeight + 1;
+  // Exact, in fractional px. `scrollHeight` and `clientHeight` are rounded
+  // integers, so a page 1.3px too full passed as fitting and the printer
+  // pushed its last line onto a page of its own (2026-12-11).
+  const overflows = () => {
+    const last = onPage[onPage.length - 1]?.node;
+    if (!last) return false;
+    const bottom = last.getBoundingClientRect().bottom + (parseFloat(getComputedStyle(last).marginBottom) || 0);
+    return bottom > inner.getBoundingClientRect().bottom + 0.01 || inner.scrollHeight > inner.clientHeight + 1;
+  };
   const place = (unit: Unit) => {
     if (unit.prose) {
       if (!prose) {
@@ -101,11 +109,11 @@ export function paginate(root: HTMLElement, pageLabel: (n: number, total: number
     // A block alone on its page stays there even if it is taller than the page.
     if (!overflows() || onPage.length < 2) continue;
     take(unit);
+    // Every heading directly above it goes along (an h2 followed by an h3).
     const carry: Unit[] = [];
-    const prev = onPage[onPage.length - 1];
-    if (prev && isHeading(prev.node) && onPage.length > 1) {
+    for (let prev = onPage[onPage.length - 1]; prev && isHeading(prev.node) && onPage.length > 1; prev = onPage[onPage.length - 1]) {
       take(prev);
-      carry.push(prev);
+      carry.unshift(prev);
     }
     newPage();
     for (const u of [...carry, unit]) place(u);
@@ -137,11 +145,11 @@ const INLINE_TEXT_PARENT = /^(P|LI|H[1-6]|BLOCKQUOTE|TD|TH|DD|DT|FIGCAPTION|A|ST
  * two paragraphs used to be pulled out whole and re-inserted INSIDE one inline
  * `<mark>`, which moved block elements into an inline one, merged the
  * paragraphs and threw off the pagination. The pieces of one selection share
- * a `data-mark` id, so one tap removes the whole highlight. Returns how many
- * pieces it made.
+ * a `data-mark` id, so one tap removes the whole highlight, and carry the
+ * marker's colour as `data-color`. Returns how many pieces it made.
  */
 let nextMark = 0;
-export function highlightRange(range: Range, root: HTMLElement): number {
+export function highlightRange(range: Range, root: HTMLElement, color = "yellow"): number {
   const scope = range.commonAncestorContainer;
   const base = scope.nodeType === Node.TEXT_NODE ? scope.parentNode : scope;
   if (!base) return 0;
@@ -173,6 +181,7 @@ export function highlightRange(range: Range, root: HTMLElement): number {
     const mark = document.createElement("mark");
     mark.className = "print-mark";
     mark.dataset.mark = id;
+    mark.dataset.color = color;
     node.parentNode!.insertBefore(mark, node);
     mark.appendChild(node);
     made++;
@@ -183,6 +192,13 @@ export function highlightRange(range: Range, root: HTMLElement): number {
 /** How many highlights (not pieces) there are under `root`. */
 export function countHighlights(root: Element): number {
   return new Set(Array.from(root.querySelectorAll<HTMLElement>("mark.print-mark"), (m) => m.dataset.mark)).size;
+}
+
+/** Gives one highlight (every piece of it) another colour. */
+export function recolorHighlight(mark: Element, color: string, root: Element = document.body): void {
+  const id = (mark as HTMLElement).dataset?.mark;
+  const pieces = id ? Array.from(root.querySelectorAll<HTMLElement>(`mark.print-mark[data-mark="${id}"]`)) : [mark as HTMLElement];
+  for (const piece of pieces) piece.dataset.color = color;
 }
 
 /** Unwraps one highlight (every piece of it), or every highlight under `target`. */
