@@ -113,6 +113,12 @@ describe("sitemapUrls", () => {
     expect(paths).toContain("/en/digitalisierung-faengt-klein-an");
   });
 
+  it("lists the guest-post page under its own path in each tree", async () => {
+    const paths = await pathsWith([]);
+    expect(paths).toContain("/gastbeitrag");
+    expect(paths).toContain("/en/guest-post");
+  });
+
   it("omits /install, the print views and the OG endpoints", async () => {
     const paths = await pathsWith([]);
     expect(paths).not.toContain("/install");

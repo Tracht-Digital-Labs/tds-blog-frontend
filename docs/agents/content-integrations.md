@@ -59,6 +59,13 @@ The site sends no view beacon: blog-cms has no view counter (`viewCount` stays e
 consent-gated Besucher-Statistik (`tds-shared/analytics`, panel `/statistik`).
 `authorHref(lang, slug)` is in `nav.ts`. Indexable, with a JSON-LD `ProfilePage` + `Person`.
 
+**Guest authors** (2026-12-11): `/gastbeitrag` and `/en/guest-post` (`GuestPostPage.astro`) carry the rules, the
+steps and the application form (`islands/GuestPostForm.tsx`). Paths, copy and the request live in `lib/guestPost.ts`.
+There is no application backend: the form posts to the contact inbox (`POST /contact`) with the subject
+"Gastbeitrag: <topic>", checked against tds-shared's `ContactSchema` first, so an application shows up in the panel
+under Kontaktanfragen. The navy `GuestAuthorPromo` band on both index pages and the footer link to the page. An
+accepted guest author is a CMS author without a user account; their posts get their own author page and `Person`.
+
 ## Cookie banner and AdSense
 
 - `cookieBannerEnabled()` reads the `cookie_banner` landing block; `Layout.astro` renders tds-shared's plain-DOM

@@ -21,6 +21,7 @@ import NewsletterSignup from "~/components/islands/NewsletterSignup.tsx";
 import { entdeckenLabels, categoryHref, topicsHref, TOOLS_URL, SHOP_URL } from "~/lib/nav";
 import { getTaxonomy } from "~/lib/taxonomy";
 import { LEGAL_LINKS } from "@tracht-digital-labs/tds-shared/nav";
+import { GUEST_POST_PATH } from "~/lib/guestPost";
 
 interface Props {
   lang?: "de" | "en";
@@ -62,6 +63,7 @@ const groups =
           head: "Ressourcen",
           items: [
             { label: "RSS", href: "/rss" },
+            { label: "Gastbeitrag schreiben", href: GUEST_POST_PATH.de },
             { label: "WParted: GParted-Alternative für Windows", href: "https://wparted.tracht-digital.de/" },
             { label: "English edition", href: "/en/" },
           ],
@@ -90,6 +92,7 @@ const groups =
           head: "Resources",
           items: [
             { label: "RSS", href: "/en/rss" },
+            { label: "Write a guest post", href: GUEST_POST_PATH.en },
             { label: "WParted: GParted alternative for Windows", href: "https://wparted.tracht-digital.de/en/" },
             { label: "Deutsche Ausgabe", href: "/" },
           ],
