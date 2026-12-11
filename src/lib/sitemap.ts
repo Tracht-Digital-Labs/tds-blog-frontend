@@ -27,6 +27,7 @@ import { siteConfig } from "./seo";
 import { exclusionPatterns, groupExcluded, hreflangGroup } from "./sitemapExclusions";
 import { renderSectionedSitemapIndex, renderUrlset as renderUrlsetXml } from "@tracht-digital-labs/tds-shared/site";
 import { SITEMAP_SECTIONS, sectionPath, type SitemapSection } from "./sitemapSections";
+import { GUEST_POST_PATH } from "./guestPost";
 
 const PREFIX: Record<Lang, string> = { de: "", en: "/en" };
 const SEGMENTS: Record<Lang, { category: string; author: string }> = {
@@ -108,6 +109,8 @@ async function urlsFor(lang: Lang): Promise<SitemapUrl[]> {
     // indexable page that carries a canonical and alternates like any other,
     // and it was the one such page missing from this list.
     { path: `${p}/rss`, section: "pages", changefreq: "monthly", priority: 0.3, lastmod: siteNewest },
+    // The guest-post page. Its two paths do not mirror by prefix.
+    { path: GUEST_POST_PATH[lang], section: "pages", changefreq: "monthly", priority: 0.4 },
   ];
 
   const pageCount = Math.max(1, Math.ceil(ordered.length / PAGE_SIZE));

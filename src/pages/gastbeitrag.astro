@@ -1,0 +1,28 @@
+---
+import Layout from "~/layouts/Layout.astro";
+import GuestPostPage from "~/components/GuestPostPage.astro";
+import { asGraph, breadcrumbSchema, websiteSchema } from "~/lib/jsonld";
+import { GUEST_POST_PATH } from "~/lib/guestPost";
+import { pageTitle, siteConfig } from "~/lib/seo";
+
+/** /gastbeitrag (DE): rules and application form for guest authors. */
+const jsonLd = asGraph(
+  websiteSchema("de"),
+  breadcrumbSchema([
+    { name: "Ratgeber", url: `${siteConfig.url}/` },
+    { name: "Gastbeitrag", url: `${siteConfig.url}${GUEST_POST_PATH.de}` },
+  ]),
+);
+---
+
+<Layout
+  title={pageTitle("Gastbeitrag schreiben")}
+  description="Gastbeitrag im Ratgeber für KMU schreiben: Regeln, Ablauf und Formular für Ihren Themenvorschlag, mit eigenem Autorenprofil und Link."
+  jsonLd={jsonLd}
+  lang="de"
+  altUrl={`${siteConfig.url}${GUEST_POST_PATH.en}`}
+>
+  <main id="main">
+    <GuestPostPage lang="de" />
+  </main>
+</Layout>

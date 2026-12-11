@@ -34,13 +34,13 @@ interface IndexedPost {
 const LABELS = {
   de: {
     eyebrow: "Für Sie",
-    heading: "Weil Sie dafür gelesen haben.",
+    heading: "Passend zu Ihren gelesenen Artikeln",
     reset: "Zurücksetzen",
     read: "Lesen →",
   },
   en: {
     eyebrow: "For you",
-    heading: "Because you read about this.",
+    heading: "Based on what you have read",
     reset: "Reset",
     read: "Read →",
   },

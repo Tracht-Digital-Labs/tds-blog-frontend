@@ -1,0 +1,28 @@
+---
+import Layout from "~/layouts/Layout.astro";
+import GuestPostPage from "~/components/GuestPostPage.astro";
+import { asGraph, breadcrumbSchema, websiteSchema } from "~/lib/jsonld";
+import { GUEST_POST_PATH } from "~/lib/guestPost";
+import { pageTitle, siteConfig } from "~/lib/seo";
+
+/** /en/guest-post (EN): rules and application form for guest authors. */
+const jsonLd = asGraph(
+  websiteSchema("en"),
+  breadcrumbSchema([
+    { name: "Ratgeber", url: `${siteConfig.url}/en/` },
+    { name: "Guest post", url: `${siteConfig.url}${GUEST_POST_PATH.en}` },
+  ]),
+);
+---
+
+<Layout
+  title={pageTitle("Write a guest post")}
+  description="Write a guest post for the Ratgeber for SMEs: rules, process and the form for your topic proposal, with your own author profile and link."
+  jsonLd={jsonLd}
+  lang="en"
+  altUrl={`${siteConfig.url}${GUEST_POST_PATH.de}`}
+>
+  <main id="main">
+    <GuestPostPage lang="en" />
+  </main>
+</Layout>

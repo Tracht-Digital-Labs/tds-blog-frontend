@@ -4,14 +4,14 @@
  *
  * Experts who write for small and mid-sized businesses get their article in
  * front of the Ratgeber's readers, under their own name and author page (every
- * CMS author has one, `pages/autor/[slug].astro`). The request goes by mail:
- * the topic is agreed before anyone writes, so the band asks for the topic,
- * not a finished text.
+ * CMS author has one, `pages/autor/[slug].astro`). The band leads to the
+ * guest-post page with its rules and application form (`/gastbeitrag`); the
+ * topic is agreed before anyone writes, so it asks for the topic, not a text.
  *
  * The navy band after the bordeaux tools promo; it shares that band's type
- * (`styles/global/promo-band.css`). The address comes from `siteConfig.email`.
+ * (`styles/global/promo-band.css`).
  */
-import { siteConfig } from "~/lib/seo";
+import { GUEST_POST_PATH } from "~/lib/guestPost";
 
 interface Props {
   lang?: "de" | "en";
@@ -23,20 +23,18 @@ const copy = {
   de: {
     eyebrow: "Gastautoren",
     heading: "Gastbeitrag im Ratgeber schreiben",
-    body: "Sie kennen sich mit einem Thema aus, das kleine und mittlere Betriebe betrifft? Erhöhen Sie Ihre Reichweite mit einem Gastbeitrag: Ihr Artikel erscheint unter Ihrem Namen und mit eigenem Autorenprofil. Schicken Sie vorab Ihr Thema und zwei, drei Sätze zum Inhalt.",
+    body: "Sie kennen sich mit einem Thema aus, das kleine und mittlere Betriebe betrifft? Erhöhen Sie Ihre Reichweite mit einem Gastbeitrag: Ihr Artikel erscheint unter Ihrem Namen und mit eigenem Autorenprofil. Schlagen Sie vorab Ihr Thema vor.",
     link: "Jetzt Thema vorschlagen",
-    subject: "Gastbeitrag im Ratgeber",
   },
   en: {
     eyebrow: "Guest authors",
     heading: "Write a guest post for the Ratgeber",
-    body: "Do you know a subject that matters to small and mid-sized businesses? Grow your reach with a guest post: your article appears under your name, with an author profile of your own. Send your topic and two or three sentences on the content first.",
+    body: "Do you know a subject that matters to small and mid-sized businesses? Grow your reach with a guest post: your article appears under your name, with an author profile of your own. Suggest your topic first.",
     link: "Suggest a topic now",
-    subject: "Guest post for the Ratgeber",
   },
 }[lang];
 
-const href = `mailto:${siteConfig.email}?subject=${encodeURIComponent(copy.subject)}`;
+const href = GUEST_POST_PATH[lang];
 ---
 
 <aside class="promo-band jnl-band jnl-tone-navy" aria-labelledby="guest-author-heading">

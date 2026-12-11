@@ -1,0 +1,77 @@
+---
+/**
+ * /gastbeitrag and /en/guest-post: who can write for the Ratgeber, under which
+ * rules, how it goes, and the application form. Copy, rules and the request
+ * live in `lib/guestPost.ts`. Same band rhythm as `/rss`: a navy hero, then
+ * sand and tint bands flush against each other.
+ */
+import GuestPostForm from "~/components/islands/GuestPostForm.tsx";
+import { LEGAL_LINKS } from "@tracht-digital-labs/tds-shared/nav";
+import { RULES, STEPS, type Lang } from "~/lib/guestPost";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const t = {
+  de: {
+    eyebrow: "Ratgeber · Gastautoren",
+    heading: "Gastbeitrag im Ratgeber schreiben",
+    lede: "Sie kennen sich mit einem Thema aus, das kleine und mittlere Betriebe betrifft? Erhöhen Sie Ihre Reichweite mit einem Gastbeitrag: Ihr Artikel erscheint unter Ihrem Namen und mit eigenem Autorenprofil.",
+    rulesHead: "Welche Regeln gelten für Gastbeiträge?",
+    stepsHead: "Wie läuft ein Gastbeitrag ab?",
+    formHead: "Thema vorschlagen",
+    formLede: "Einen fertigen Text brauchen Sie noch nicht. Thema und ein paar Sätze zum Inhalt genügen.",
+  },
+  en: {
+    eyebrow: "Ratgeber · Guest authors",
+    heading: "Write a guest post for the Ratgeber",
+    lede: "Do you know a subject that matters to small and mid-sized businesses? Grow your reach with a guest post: your article appears under your name, with an author profile of your own.",
+    rulesHead: "Which rules apply to guest posts?",
+    stepsHead: "How does a guest post work?",
+    formHead: "Suggest a topic",
+    formLede: "You do not need a finished text yet. A topic and a few sentences on the content are enough.",
+  },
+}[lang];
+---
+
+<section class="jnl-tone-navy">
+  <div class="tds-shell py-14 md:py-20">
+    <p class="eyebrow" style="color: var(--color-accent-pink);">{t.eyebrow}</p>
+    <h1 class="display page-title mt-3">{t.heading}</h1>
+    <p class="mt-4 max-w-prose" style="color: rgba(255,255,255,.75); line-height: 1.6;">{t.lede}</p>
+  </div>
+</section>
+
+<section class="jnl-band jnl-tone-sand" aria-labelledby="guest-rules">
+  <div class="tds-shell">
+    <h2 id="guest-rules" class="display text-2xl md:text-3xl mb-6">{t.rulesHead}</h2>
+    <ul class="list-none p-0 m-0 tds-grid-auto tds-grid-roomy jnl-mosaic">
+      {RULES[lang].map((rule) => (
+        <li class="list-none topic-card">
+          <h3 class="topic-title">{rule.title}</h3>
+          <p class="topic-desc">{rule.body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="jnl-band jnl-tone-tint" aria-labelledby="guest-steps">
+  <div class="tds-shell">
+    <h2 id="guest-steps" class="display text-2xl md:text-3xl mb-4">{t.stepsHead}</h2>
+    <ol class="guest-steps marginalia max-w-prose">
+      {STEPS[lang].map((step) => <li>{step}</li>)}
+    </ol>
+  </div>
+</section>
+
+<section class="jnl-band jnl-tone-sand" aria-labelledby="guest-form-heading" id={lang === "de" ? "bewerbung" : "apply"}>
+  <div class="tds-shell">
+    <h2 id="guest-form-heading" class="display text-2xl md:text-3xl mb-2">{t.formHead}</h2>
+    <p class="marginalia max-w-prose mb-6">{t.formLede}</p>
+    <GuestPostForm lang={lang} privacyUrl={LEGAL_LINKS.privacy} client:visible />
+  </div>
+</section>
