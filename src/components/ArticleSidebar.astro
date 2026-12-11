@@ -30,9 +30,11 @@ import { getTaxonomy } from "~/lib/taxonomy";
 
 interface Props {
   lang?: "de" | "en";
+  /** This page and its twin, from Layout. */
+  langHrefs: { de: string; en: string };
 }
 
-const { lang = "de" } = Astro.props;
+const { lang = "de", langHrefs } = Astro.props;
 const home = lang === "de" ? "/" : "/en/";
 const nav = primaryNav(lang);
 const path = Astro.url.pathname;
@@ -121,8 +123,8 @@ const contact = propertyContact(lang);
   </div>
 
   <div class="tds-lang-toggle mb-2.5 sidebar-hide-collapsed" role="group" aria-label="Sprache / Language">
-    <a href="/" data-locale-link="de" class={lang === "de" ? "on" : ""} aria-current={lang === "de" ? "true" : undefined}>DE</a>
-    <a href="/en/" data-locale-link="en" class={lang === "en" ? "on" : ""} aria-current={lang === "en" ? "true" : undefined}>EN</a>
+    <a href={langHrefs.de} hreflang="de" data-locale-link="de" class={lang === "de" ? "on" : ""} aria-current={lang === "de" ? "true" : undefined}>DE</a>
+    <a href={langHrefs.en} hreflang="en" data-locale-link="en" class={lang === "en" ? "on" : ""} aria-current={lang === "en" ? "true" : undefined}>EN</a>
   </div>
 
   <a href={contact} class="btn-flat sidebar-hide-collapsed">{cta}</a>

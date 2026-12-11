@@ -1,4 +1,4 @@
-import type { Fit, Fs, Key } from "./options";
+import type { Fit, Fs, Key, MarkColor } from "./options";
 
 /** The print panel's words, per language. */
 export const LABELS = {
@@ -13,6 +13,9 @@ export const LABELS = {
     mark: "Markieren",
     markMode: "Markier-Modus",
     markHint: "Text auswählen, dann „Markieren“ tippen.",
+    markColor: "Farbe der Markierung",
+    colors: { yellow: "Gelb", green: "Grün", blue: "Blau", pink: "Rosa" } as Record<MarkColor, string>,
+    recolor: (name: string) => `Markierung ${name.toLowerCase()} färben`,
     unmark: "Markierung entfernen",
     clear: "Alle Markierungen löschen",
     meta: "Inhalte",
@@ -43,6 +46,9 @@ export const LABELS = {
     mark: "Highlight",
     markMode: "Marker mode",
     markHint: "Select text, then tap “Highlight”.",
+    markColor: "Highlight colour",
+    colors: { yellow: "Yellow", green: "Green", blue: "Blue", pink: "Pink" } as Record<MarkColor, string>,
+    recolor: (name: string) => `Make highlight ${name.toLowerCase()}`,
     unmark: "Remove highlight",
     clear: "Clear all highlights",
     meta: "Contents",

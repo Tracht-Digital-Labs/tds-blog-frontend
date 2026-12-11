@@ -1,13 +1,11 @@
 /* === Motion & interactivity (flat-safe) ============================
-   Keep the kit angular: no radii, no BLURRED shadows (the fixed hard 2D
-   offset at the end of this file is the one shadow). Interactivity is
+   Keep the kit angular: no radii, no shadows (shadows.css). Interactivity is
    expressed through underlines, colour shifts and small translates only;
    never a stripe on a box's left edge. Everything here collapses under
    reduced-motion. */
 
 
-/* Post cards answer hover with their tile colour and the hard-shadow lift
-   (listing.css, shadows.css). */
+/* Post cards answer hover with their tile colour (listing.css). */
 .post-card {
   position: relative;
   transition: background-color 180ms ease;
@@ -87,12 +85,6 @@
   .hero-band {
     margin-top: -7rem;
     padding-top: 7rem;
-  }
-  /* The islands now open on navy, where their navy offset vanished. They take
-     the dark bands' black ink (as .hero-stage does) on this page. */
-  body:has(.hero-band) .brand-header {
-    --tds-shadow-ink: rgb(0 0 0 / 0.5);
-    --tds-shadow-hard-sm: 3px 3px 0 0 var(--tds-shadow-ink);
   }
 }
 

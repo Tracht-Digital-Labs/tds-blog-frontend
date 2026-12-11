@@ -1,0 +1,66 @@
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { readStylesheet } from "./stylesheet";
+
+/**
+ * Article page rules from 2026-12-11. None of them fails visibly when it
+ * regresses: a language switch that points home still works, a shadow is
+ * "just a style", a narrow picture is merely small. So they are pinned here.
+ */
+
+const SRC = join(process.cwd(), "src");
+const read = (...parts: string[]) => readFileSync(join(SRC, ...parts), "utf8");
+/** Assert against code, not against the comments that document the traps. */
+const code = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\{\/\*[\s\S]*?\*\/\}/g, "");
+const css = code(readStylesheet("global"));
+
+describe("the language switch", () => {
+  it("points at this page's twin in every switch, never at a fixed home", () => {
+    for (const file of ["JournalHeader.astro", "ArticleSidebar.astro", "AppChrome.astro"]) {
+      const source = read("components", file);
+      expect(source, file).toMatch(/href=\{langHrefs\.de\}[^>]*data-locale-link="de"|data-locale-link="de"[^>]*href=\{langHrefs\.de\}/);
+      expect(source, file).not.toMatch(/href="\/(en\/)?"[^>]*data-locale-link/);
+    }
+  });
+
+  it("gets the twin from Layout, the one place that knows the alternate", () => {
+    const layout = read("layouts", "Layout.astro");
+    expect(layout).toMatch(/const langHrefs = /);
+    expect(layout.match(/langHrefs=\{langHrefs\}/g)).toHaveLength(4);
+  });
+});
+
+describe("no shadows on the journal", () => {
+  it("switches the kit's hard offsets off at the token", () => {
+    for (const token of ["hard", "hard-sm", "hard-press", "hard-hover", "hard-sm-hover", "inset"]) {
+      expect(css).toContain(`--tds-shadow-${token}: none !important`);
+    }
+  });
+
+  it("casts no shadow of its own", () => {
+    expect(css).not.toContain("drop-shadow(");
+    expect(css).not.toMatch(/var\(--tds-shadow-ink\)/);
+    // A book's page block is drawn with box-shadow lines; it casts nothing.
+    const boxShadows = [...css.matchAll(/box-shadow:\s*([^;}]+)/g)].map((m) => m[1]!.trim());
+    for (const value of boxShadows) expect(value).toMatch(/^(none( !important)?|var\(--book-stack\))$/);
+  });
+});
+
+describe("article widths", () => {
+  it("runs the article at the page's article width", () => {
+    expect(css).toMatch(/\.article-col\s*\{[^}]*max-width:\s*var\(--tds-shell-article\)/);
+  });
+
+  it("keeps only body text at the reading measure; header, pictures and closing panels take the full width", () => {
+    const measured = css.match(/([^{}]+)\{\s*max-width:\s*var\(--read-w\);/);
+    expect(measured).not.toBeNull();
+    const selector = measured![1]!;
+    expect(selector).toContain(":not(.tds-prose, .article-sec, .article-cover, .article-header)");
+    expect(selector).toContain("figure");
+    expect(selector).toContain("img:only-child");
+    expect(selector).not.toContain("jnl-article-end");
+    expect(read("components", "Article.astro")).toContain('class="article-cover ');
+    expect(read("components", "article", "ArticleHeader.astro")).toContain('class="article-header ');
+  });
+});

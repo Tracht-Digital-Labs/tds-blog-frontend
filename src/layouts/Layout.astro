@@ -147,6 +147,9 @@ const altLang = lang === "de" ? "en" : "de";
 // For the phone's language switch: the twin when there is one, else the other
 // language's home. Unlike `altUrl` this exists for every page.
 const appAltHref = altUrl ? new URL(altUrl).pathname : lang === "de" ? "/en/" : "/";
+// Every language switch on the page (header, article sidebar, phone sheet)
+// takes these: this page in its language, its twin in the other.
+const langHrefs = lang === "de" ? { de: pathname, en: appAltHref } : { de: appAltHref, en: pathname };
 // Only the two homes send a returning visitor to their saved language.
 const isHome = pathname === "/" || pathname === "/en/" || pathname === "/en";
 
@@ -337,7 +340,7 @@ const showConsent =
         <slot />
       ) : sidebar ? (
         <>
-          <ArticleSidebar lang={lang} />
+          <ArticleSidebar lang={lang} langHrefs={langHrefs} />
           <div class="with-sidebar nav-collapsed" id="page-shift">
             {/* The sidebar renders collapsed; re-open it before first paint for
                 a reader who left it open. It lives HERE, not in ArticleSidebar:
@@ -359,14 +362,14 @@ const showConsent =
                 }
               })();
             </script>
-            <JournalHeader lang={lang} />
+            <JournalHeader lang={lang} langHrefs={langHrefs} />
             <slot />
             <JournalFooter lang={lang} />
           </div>
         </>
       ) : (
         <>
-          <JournalHeader lang={lang} />
+          <JournalHeader lang={lang} langHrefs={langHrefs} />
           <slot />
           <JournalFooter lang={lang} />
         </>
@@ -374,7 +377,7 @@ const showConsent =
     }
 
     {!bare && (
-      <AppChrome lang={lang} altHref={appAltHref} reader={reader} hasToc={hasToc} />
+      <AppChrome lang={lang} langHrefs={langHrefs} reader={reader} hasToc={hasToc} />
     )}
 
     {/* One banner. With advertising on it is a real opt-in per purpose; with

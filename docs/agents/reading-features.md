@@ -66,8 +66,10 @@ passes `onePerSlug(posts, lang)`, one entry per article in the page's language.
 - **Back control:** one arrow (`.back-rail`) directly left of the heading (`.title-row`), hanging into the margin on lg+.
 - **The reading column is window-centred on sidebar pages** and never moves when a rail folds
   (`margin-left: -var(--nav-w)` on lg+, symmetric padding, `margin-inline: auto`).
-- **Reading measure:** title, lede and body in `.article-read` (`--read-w: 38rem`); later panels keep `.article-col`
-  (48rem).
+- **Two widths:** `.article-col` runs at the page's article width (`--tds-shell-article`, between the rails). Only
+  body text sits at the reading measure (`--read-w: 38rem`): section headings, each prose block, product embeds. The
+  header (`.article-header`: category, title, author; its lede capped at 48rem), the cover (`.article-cover`), a
+  figure or a picture alone in a paragraph, and the panels after the article take the full column.
 - **Floating reading tools** (`.reader-tools`): zoom, focus mode, print. lg+: a column left of the text on a sticky
   anchor; below lg: a cluster bottom right above `--tds-bottom-lane` / `--tds-right-lane`. Zoom sets `--reader-zoom`
   on `<html>` (0.9–1.4, `reader_zoom`, pre-paint restore) and scales `.article-zoom` with CSS `zoom`.
@@ -96,9 +98,15 @@ Wrappers over `src/components/PrintDoc.astro`, rendered `bare` + `noindex`, excl
 - **The preview is measured at true size:** `paginate()` lifts `zoom` while laying out; a heading moves to the next page
   with its block; nothing on the sheet may size by the viewport (`printPaginate.test.ts`). The page number prints from an
   `@page` `@bottom-right` margin box.
+- **Preview = paper:** the print view pins the root size (`html:has(#print-root) { font-size: 100% }`, since tds-shared's
+  Full-HD scale grows it on wide screens and paper never sees that), the sheet's edge is an `outline` (a border took
+  2 px of text width), `.print-page__inner` is `flow-root` (a first margin collapsing through moved the page box), and
+  `paginate()` measures in fractional px. Check with a real PDF after changes here (headless Chrome `page.pdf()`).
 - **Highlighting** works by selection on every device ("Markieren", "Markierung entfernen"). Marks are made text node by
   text node, never `extractContents()`; pieces of one selection share `data-mark`. Marker mode is mouse-only.
-- Screen gets the hard offsets; paper none.
+  Four colours (`MARK_COLORS`, persisted): swatches in the panel and in the selection bar; a tapped highlight can be
+  recoloured (`recolorHighlight`). Each mark keeps its colour in `data-color`.
+- No shadows on screen or paper.
 
 ## Other pages and islands
 

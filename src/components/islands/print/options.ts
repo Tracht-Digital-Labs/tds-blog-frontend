@@ -31,3 +31,8 @@ export const FITS: Fit[] = ["page", "width", "actual"];
 export const META_KEY = "tds-print-meta";
 export const SIZE_KEY = "tds-print-size";
 export const FS_KEY = "tds-print-fs";
+
+/** The highlighter's colours; each mark keeps its own (`data-color`). */
+export type MarkColor = "yellow" | "green" | "blue" | "pink";
+export const MARK_COLORS: MarkColor[] = ["yellow", "green", "blue", "pink"];
+export const MARK_KEY = "tds-print-mark-color";

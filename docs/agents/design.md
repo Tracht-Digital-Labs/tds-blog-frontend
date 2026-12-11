@@ -45,21 +45,20 @@ Nothing sits on white:
 - White stays on purpose for the print sheet and shared floating overlays (`--color-card` at body level).
 - `src/__tests__/bands.test.ts` pins it.
 
-## Hard 2D shadows (tds-shared ≥ 0.42)
+## No shadows (2026-12-11)
 
-- A **mosaic** (`.jnl-mosaic`, `.jnl-stack`, `.jnl-article-end`) takes **one** shadow as
-  `filter: drop-shadow(...)` on its container (it follows the tiles and ignores empty tracks).
-- Single boxes and controls (`.btn-flat`, `.hero-cta`, `.hero-arrow`, `.chip-flat`, `.topic-card`) take the tokens and
-  press into them. Dark bands (`.jnl-tone-navy/-ink/-accent`, `.hero-stage`) re-declare black ink.
-- Hover and focus lift an interactive element 2 px up-left while its offset grows; a tile leaves the mosaic shadow for
-  its own with `z-index: 2`. Print stays flat. The block is `styles/global/shadows.css`.
-- Form controls (`.newsletter-input`, the print switches) are pressed **in** with an inset, never lifted by the offset.
+- The journal draws **no shadow**: no hard offset on boxes, controls, mosaics or overlays, no inset on fields, none in
+  the print view. Bands and 1 px seams separate the blocks; hover answers with colour.
+- tds-shared's `--tds-shadow-hard*` / `--tds-shadow-inset*` are set to `none !important` on every element in
+  `styles/global/shadows.css` (the kit re-declares them on dark tones and filled buttons, where an inherited value
+  never reaches); the kit's hover lift and press translate are switched off there too.
+- Don't add a `drop-shadow` or a `box-shadow` with an offset. `src/__tests__/article-page.test.ts` pins it.
 
 ## Posts are books
 
 Every post card, list row, "Für dich" tile and the hero cover carries `book book--1…5` (`src/lib/book.ts`): a spine and
-a page block whose thickness follows `readingMinutes` (blog-cms ≥ 0.3.0). The page block is the hard shadow, split into
-1 px paper/edge lines. Book grids are `.jnl-shelf` (real gaps, no mosaic shadow). Without a length: neutral level 2 and
+a page block whose thickness follows `readingMinutes` (blog-cms ≥ 0.3.0). The page block is drawn as 1 px paper/edge
+lines (box-shadow as a drawing tool, no cast shadow behind it). Book grids are `.jnl-shelf` (real gaps). Without a length: neutral level 2 and
 no label, never an invented page count.
 
 ## Fluid layout
@@ -93,8 +92,9 @@ no label, never an invented page count.
     mode stays per device. Pre-paint restores read `window.__tdsPrefs` first, old `tds-blog-*` keys as fallback.
   - **PWA:** prerendered `manifest.webmanifest.ts` and `sw.js.ts`; `/offline` and `/en/offline` list the last 30 kept
     articles. Icons in `public/icons/`.
-- **Language switch:** `.tds-lang-toggle` from tds-shared (used in `JournalHeader` and `ArticleSidebar`). Here both
-  halves point at the two home pages (the tools site points at the equivalent page; intentional).
+- **Language switch:** `.tds-lang-toggle` from tds-shared (`JournalHeader`, `ArticleSidebar`) and the phone's
+  language row take `langHrefs` from `Layout.astro`: this page and its twin (an article's other language), or the
+  other home where a page has no twin.
 - **Account menu:** `AccountMenu` from `tds-shared/components`.
   - **Signed out it renders nothing** (the bar already has a contact CTA).
   - Mounted outside the `hidden lg:flex` cluster; utilities on the wrapper `<div>`, never on `<AccountMenu>`.

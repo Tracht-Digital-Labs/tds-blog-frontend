@@ -6,6 +6,12 @@
    hard-coded neutral (not theme tokens) so the sheet never inverts in dark
    mode. */
 @page { margin: 16mm; } /* Seitenabstand default; the island overrides with size + margin */
+/* Preview = paper (2026-12-11). tds-shared's Full-HD scale grows the root size
+   with the window (`viewport-scale.css`: 18px at 1920px), and every rem on
+   the sheet with it, while paper always lays out at the browser's own size:
+   lines wrapped and pages broke differently in the PDF. The print view keeps
+   the unscaled root in both media. */
+html:has(#print-root) { font-size: 100%; }
 .print-shell {
   padding: 0 1rem 3rem;
 }
@@ -15,21 +21,19 @@
 }
 /* The sheets' stage: the island measures its width to scale them. It scrolls
    sideways when the sheet is wider than the screen (the 100 % view on a
-   phone). The sheet's hard offset (8px) needs room or it is cut off. */
+   phone). The sheet's 1px outline needs room or it is cut off. */
 .print-stage {
   overflow-x: auto;
-  padding: 0 8px 8px 0;
+  padding: 1px;
   overscroll-behavior-x: contain;
 }
 /* Meta / format controls — a floating panel on the right on a wide screen; a
    sticky bar over the sheet on a phone, whose settings fold out under it
    (2026-10-07: the whole panel used to fill the phone's first screen, and the
-   sheet only started below it). The kit's hard 2D shadow on screen only;
-   @media print drops every shadow. */
+   sheet only started below it). No shadows, as on the rest of the journal. */
 .print-controls {
   background: #fff;
   border: 1px solid #18181b;
-  box-shadow: 6px 6px 0 0 #18181b;
 }
 @media (max-width: 899.98px) {
   .print-controls {
@@ -38,7 +42,6 @@
     z-index: 20;
     margin: 0 -1rem 1.25rem;
     border-width: 0 0 1px;
-    box-shadow: 0 4px 0 0 #18181b;
     padding: max(0.6rem, env(safe-area-inset-top)) 1rem 0.6rem;
   }
   .print-settings {
@@ -84,9 +87,8 @@
   color: #18181b;
   background: #f4f4f5;
   border: 1px solid #18181b;
-  box-shadow: 2px 2px 0 0 #18181b;
 }
-.print-more[aria-expanded="true"] { background: #18181b; color: #fff; box-shadow: none; translate: 2px 2px; }
+.print-more[aria-expanded="true"] { background: #18181b; color: #fff; }
 @media (min-width: 900px) {
   .print-more { display: none; }
 }
@@ -132,11 +134,6 @@
 }
 .print-seg-btn:hover { background: #e4e4e7; }
 .print-seg-btn.on { background: #18181b; color: #fff; border-color: #18181b; }
-.print-seg-btn,
-.print-action { box-shadow: 2px 2px 0 0 #18181b; }
-.print-seg-btn.on,
-.print-seg-btn:active,
-.print-action:active { box-shadow: none; translate: 2px 2px; }
 
 /* Highlighter toggle + clear. */
 .print-action {
@@ -154,7 +151,7 @@
   transition: background-color 140ms ease, border-color 140ms ease;
 }
 .print-action:hover { background: #e4e4e7; }
-.print-action.on { background: #fef08a; border-color: #eab308; color: #111; }
+.print-action.on { background: var(--mark); border-color: var(--mark-edge); color: #111; }
 .print-clear {
   padding: 0.1rem 0;
   font-size: 0.75rem;
@@ -235,8 +232,6 @@
   height: 20px;
   border-radius: 999px;
   background: #d4d4d8;
-  /* The track is a groove the thumb runs in: pressed in, like every control. */
-  box-shadow: inset 2px 2px 0 0 rgb(0 0 0 / 0.16);
   transition: background-color 160ms ease;
 }
 .print-switch-thumb {
@@ -251,7 +246,6 @@
 }
 .print-switch-input:checked + .print-switch-track {
   background: #18181b;
-  box-shadow: inset 2px 2px 0 0 rgb(0 0 0 / 0.5);
 }
 .print-switch-input:checked + .print-switch-track .print-switch-thumb { transform: translateX(14px); }
 .print-switch-input:focus-visible + .print-switch-track { outline: 2px solid #18181b; outline-offset: 2px; }
@@ -274,7 +268,6 @@
   gap: 0.5rem;
   padding: 0.4rem;
   background: #18181b;
-  box-shadow: 4px 4px 0 0 #a1a1aa;
 }
 .print-selbar-btn {
   display: inline-flex;
@@ -289,15 +282,41 @@
   background: transparent;
   border: 1px solid #52525b;
 }
-.print-selbar-btn.is-mark { background: #fef08a; border-color: #eab308; color: #111; }
+.print-selbar-btn.is-mark { background: var(--mark); border-color: var(--mark-edge); color: #111; }
+.print-selbar .print-swatches { align-self: center; padding-inline: 0.25rem; }
+.print-selbar .print-swatch { border-color: #52525b; }
+
+/* Highlighter colours: a mark, a swatch, the marker-mode button and the
+   selection bar's button carry `data-color`. Light tints, so black text
+   stays readable on them in print. */
+.print-shell [data-color="yellow"] { --mark: #fef08a; --mark-edge: #ca8a04; }
+.print-shell [data-color="green"] { --mark: #bbf7d0; --mark-edge: #16a34a; }
+.print-shell [data-color="blue"] { --mark: #bfdbfe; --mark-edge: #2563eb; }
+.print-shell [data-color="pink"] { --mark: #fbcfe8; --mark-edge: #db2777; }
+.print-mark-label { flex: 1 1 100%; }
+.print-swatches { display: flex; gap: 0.4rem; }
+.print-swatch {
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  background: var(--mark);
+  border: 1px solid #a1a1aa;
+}
+.print-swatch[aria-pressed="true"] { outline: 2px solid #18181b; outline-offset: 2px; }
+.print-swatch:focus-visible { outline: 2px solid #18181b; outline-offset: 2px; }
+.print-selbar .print-swatch:is([aria-pressed="true"], :focus-visible) { outline-color: #fff; }
+@media (hover: none), (pointer: coarse) {
+  .print-swatch { width: 2.75rem; height: 2.75rem; }
+}
 
 /* The sheet — a real page-sized surface (Seitenabstand via padding), flat
-   border, centred in the remaining space. Widths match the paper; the island
+   outline, centred in the remaining space. Widths match the paper; the island
    swaps the size-* class and the @page rule together. */
 /* The sheet. `#print-root` is the stage of PAGES (printPaginate.ts): each
    `.print-page` is one sheet of the chosen paper at its exact size, with the
-   16mm margin as padding, a gap between sheets and the kit's hard offset
-   under each. Until the island has paginated, the root itself looks like one
+   16mm margin as padding and a gap between sheets. The edge is an OUTLINE:
+   a border took 2px off the text width, so lines wrapped earlier than on the
+   paper. Until the island has paginated, the root itself looks like one
    sheet so nothing flashes. The whole stage keeps the paper width in mm and is
    scaled to the screen with `zoom` (--print-scale, PrintControls). */
 .print-doc {
@@ -316,9 +335,8 @@
 .print-page {
   box-sizing: border-box;
   background: #fff;
-  border: 1px solid #18181b;
+  outline: 1px solid #18181b;
   padding: 16mm;
-  box-shadow: 8px 8px 0 0 #18181b;
 }
 .print-doc:not(.is-paged) { min-height: var(--page-h); }
 .print-page {
@@ -328,7 +346,13 @@
   margin-bottom: 12mm;
 }
 .print-page:last-child { margin-bottom: 0; }
+/* `flow-root` keeps the first block's top margin INSIDE the page. Without
+   it, a page whose inner box lost `overflow: hidden` (one child, below) let
+   the margin collapse through and pushed the whole box 2rem down: the preview
+   measured a page that ran 2rem into the bottom margin, and the printer moved
+   its last block to the next page. */
 .print-page__inner {
+  display: flow-root;
   height: 100%;
   overflow: hidden;
 }
@@ -354,7 +378,8 @@
 /* Highlighter: marks made in the preview print with the page (force the
    background so it survives print without the reader enabling backgrounds). */
 .print-mark {
-  background: #fef08a;
+  --mark: #fef08a;
+  background: var(--mark);
   color: inherit;
   padding: 0;
   -webkit-print-color-adjust: exact;
@@ -446,10 +471,9 @@
      preview broke, so the printout matches the preview page for page. */
   .print-page {
     height: auto;
-    border: 0;
+    outline: 0;
     padding: 0;
     margin: 0;
-    box-shadow: none;
   }
   .print-page + .print-page { break-before: page; }
   .print-page__inner { height: auto; overflow: visible; }
