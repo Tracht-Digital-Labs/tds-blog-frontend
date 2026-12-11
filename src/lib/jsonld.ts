@@ -5,9 +5,10 @@ import { imageObject } from "./imageCatalog";
  *
  * The Organization / Person nodes mirror tds-landingpage's so a search
  * engine that crawls both sites can stitch them into a single entity
- * graph via the @id URLs. The marketing site is the canonical home —
- * Organization @id lives at `tracht-digital.de/#organization`,
- * Person at `tracht-digital.de/#person`.
+ * graph via the @id URLs. The Organization @id lives at
+ * `tracht-digital.de/#organization`; Julian Tracht's Person @id is the one
+ * tracht-digital.de and the freelance portfolio share
+ * (`siteConfig.founder.personId`, since 2026-12-11).
  *
  * The blog adds:
  *   - Blog (the index)
@@ -22,16 +23,21 @@ type WithContext<T extends Record<string, unknown> = Record<string, unknown>> =
 
 /** @id for the Organization, anchored on the marketing domain. */
 const orgId = `${siteConfig.marketingUrl}/#organization`;
-const personId = `${siteConfig.marketingUrl}/#person`;
+const personId = siteConfig.founder.personId;
 
 /**
  * The @id of the Person an author page describes. One rule, two callers —
  * `blogPostingSchema` (the byline on an article) and `profilePageSchema`
  * (the page itself) — because that shared identifier is the only thing that
  * makes them the same entity to a crawler.
+ *
+ * Julian's own author page takes the Person @id the other sites publish, so
+ * his bylines join that entity; every other author (a guest) keeps one of
+ * their own, anchored on their author page.
  */
 export function authorPersonId(authorPageUrl: string): string {
-  return `${authorPageUrl}#person`;
+  const slug = new URL(authorPageUrl).pathname.replace(/\/+$/, "").split("/").pop();
+  return slug === siteConfig.founder.slug ? personId : `${authorPageUrl}#person`;
 }
 
 /** The @id of a language tree's Blog node (`blogSchema` owns the node). */

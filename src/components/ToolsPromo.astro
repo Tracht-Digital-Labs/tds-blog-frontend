@@ -60,23 +60,23 @@ const picks = [
 ];
 ---
 
-<aside class="tools-promo jnl-band jnl-tone-accent" aria-labelledby="tools-promo-heading">
+<aside class="promo-band jnl-band jnl-tone-accent" aria-labelledby="tools-promo-heading">
   <div class="tds-shell">
-    <p class="tools-promo__eyebrow">{copy.eyebrow}</p>
-    <h2 id="tools-promo-heading" class="tools-promo__heading">{copy.heading}</h2>
-    <p class="tools-promo__body">{copy.body}</p>
-    <p class="tools-promo__lead">{copy.lead}</p>
-    <ul class="tools-promo__list">
+    <p class="promo-band__eyebrow">{copy.eyebrow}</p>
+    <h2 id="tools-promo-heading" class="promo-band__heading">{copy.heading}</h2>
+    <p class="promo-band__body">{copy.body}</p>
+    <p class="promo-band__lead">{copy.lead}</p>
+    <ul class="promo-band__list">
       {picks.map((p) => (
         <li>
-          <a href={`${base}/tools/${p.slug}`} class="tools-promo__link">
+          <a href={`${base}/tools/${p.slug}`} class="promo-band__link">
             {lang === "de" ? p.de : p.en}
           </a>
         </li>
       ))}
     </ul>
-    <p class="tools-promo__all">
-      <a href={base} class="tools-promo__link">{copy.all}</a>
+    <p class="promo-band__all">
+      <a href={base} class="promo-band__link">{copy.all}</a>
     </p>
   </div>
 </aside>

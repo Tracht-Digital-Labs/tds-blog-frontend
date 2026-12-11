@@ -4,7 +4,7 @@
    pointers only, so the desktop density stays (the shop does the same). */
 @media (pointer: coarse) {
   .blog-footer a,
-  .tools-promo__link {
+  .promo-band__link {
     display: inline-flex;
     align-items: center;
     min-height: 44px;

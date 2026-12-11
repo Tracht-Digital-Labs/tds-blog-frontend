@@ -197,10 +197,10 @@ describe("blogPostingSchema", () => {
 
   it("falls back to the site owner for a post with no author row", () => {
     expect(blogPostingSchema(base).author).toEqual({
-      "@id": `${siteConfig.marketingUrl}/#person`,
+      "@id": siteConfig.founder.personId,
     });
     expect(blogPostingSchema({ ...base, author: null }).author).toEqual({
-      "@id": `${siteConfig.marketingUrl}/#person`,
+      "@id": siteConfig.founder.personId,
     });
   });
 
@@ -289,9 +289,22 @@ describe("the author's identity across the graph", () => {
       person: { "@type": "Person", "@id": authorPersonId(authorUrl), name: "Julian Tracht" },
     });
 
-    expect((article.author as Record<string, unknown>)["@id"]).toBe(`${authorUrl}#person`);
+    // Julian's page takes the Person @id tracht-digital.de and the freelance
+    // portfolio publish, so all three sites name one person.
+    expect((article.author as Record<string, unknown>)["@id"]).toBe(
+      "https://freelance.tracht-digital.de/#julian",
+    );
     expect((profile.mainEntity as Record<string, unknown>)["@id"]).toBe(
       (article.author as Record<string, unknown>)["@id"],
+    );
+  });
+
+  it("gives a guest author a Person @id of their own, on their author page", () => {
+    expect(authorPersonId("https://blog.tracht-digital.de/autor/erika-muster")).toBe(
+      "https://blog.tracht-digital.de/autor/erika-muster#person",
+    );
+    expect(authorPersonId("https://blog.tracht-digital.de/en/author/julian-tracht")).toBe(
+      "https://freelance.tracht-digital.de/#julian",
     );
   });
 

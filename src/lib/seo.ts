@@ -40,6 +40,14 @@ export const siteConfig = {
   founder: {
     name: "Julian Tracht",
     jobTitle: "Inhaber & Entwickler",
+    /** His author slug in the CMS (`/autor/julian-tracht`, `/en/author/julian-tracht`). */
+    slug: "julian-tracht",
+    /**
+     * The Person @id tracht-digital.de and the freelance portfolio publish
+     * (2026-12-11). His author page and bylines use it too, so all three
+     * sites name one person.
+     */
+    personId: "https://freelance.tracht-digital.de/#julian",
   },
   /**
    * Verified postal code + locality (matches the landingpage Impressum).

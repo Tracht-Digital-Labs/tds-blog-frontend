@@ -29,7 +29,7 @@ Nothing sits on white:
 - **The ground is soft:** `body` paints `--color-soft`; the desktop header islands are soft (a blog-only
   `--tds-sitebar-fill` on `.brand-header`). Not in `surfaces/blog.css`, because the tools site and the shop render the same surface.
 - **Every section is a band** (`.jnl-band` = `padding-block`) in one tone: `.jnl-tone-sand`, `-tint`, `-accent`
-  (bordeaux), `-navy`, `-ink`. Index: navy hero → tint grid → bordeaux tools promo → sand "Für dich" → ink newsletter →
+  (bordeaux), `-navy`, `-ink`. Index: navy hero → tint grid → bordeaux tools promo → navy guest-author call → sand "Für dich" → ink newsletter →
   navy footer.
 - **Blocks take the band's counter-tone** through `--jnl-tile` / `--jnl-tile-hover`. A container that changes
   `--jnl-tile` must re-declare `--jnl-tile-hover` too (a custom property computes where it is declared).
@@ -102,8 +102,10 @@ no label, never an invented page count.
   - The `blog` install profile publishes `loginUrl`; fallback `https://auth.tracht-digital.de`.
 - **`.nav-search` must not declare `display`** in `global.css` (unlayered CSS beats `.hidden` from
   `@layer utilities`); `hidden lg:flex` on the element supplies it.
-- **Tools promo** (`ToolsPromo.astro`): the bordeaux band between the grid and "Für dich"; links white and underlined;
+- **Tools promo** (`ToolsPromo.astro`): the bordeaux band after the grid; links white and underlined;
   origin from `TOOLS_URL` (`lib/nav.ts`). The footer label is "Werkzeuge" / "Tools" (most tools aren't free).
+- **Guest authors** (`GuestAuthorPromo.astro`, 2026-12-11): the navy band after the tools promo; asks for a topic by
+  mail to `siteConfig.email`. Both bands share their type in `styles/global/promo-band.css`.
 - Favicon: `public/favicon.png`, the shared logomark.
 - A layout script prefixes the tab title with the visible section name.
 

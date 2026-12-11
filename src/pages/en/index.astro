@@ -3,6 +3,7 @@ import Layout from "~/layouts/Layout.astro";
 import BlogIndex from "~/components/islands/BlogIndex.tsx";
 import ForYou from "~/components/islands/ForYou.tsx";
 import ToolsPromo from "~/components/ToolsPromo.astro";
+import GuestAuthorPromo from "~/components/GuestAuthorPromo.astro";
 import { listAllPosts, listPopular, listReads } from "~/lib/content-api";
 import { toIndexPost } from "~/lib/indexPosts";
 import { PAGE_SIZE } from "~/lib/pagination";
@@ -43,8 +44,9 @@ const jsonLd = asGraph(
         the island only filters client-side. */}
     <BlogIndex posts={allPosts.map(toIndexPost)} popular={popular.map(toIndexPost)} lang="en" pageSize={PAGE_SIZE} client:load />
 
-    {/* Both render their own full-bleed band and shell — see the DE page. */}
+    {/* Each renders its own full-bleed band and shell — see the DE page. */}
     <ToolsPromo lang="en" />
+    <GuestAuthorPromo lang="en" />
     <ForYou lang="en" client:idle />
   </main>
 </Layout>
