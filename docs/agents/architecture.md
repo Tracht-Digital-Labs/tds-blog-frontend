@@ -8,6 +8,10 @@ on disk, served by Apache, with Node asleep. Saving in the panel rebuilds exactl
 page, its print view, the index, the archive, its category, each tag, its author page, the feed, the "Für dich"
 index and the sitemaps. A manual release still ships **code and design**.
 
+A post saved with a later publication date is **scheduled**: the content API hides it until then. Because no
+cron runs on the API host, `.github/workflows/scheduled-posts.yml` calls `POST /blog-cms/scheduled` every 15
+minutes; the API sends the usual `post` event for each post that became due, and the same pages rebuild.
+
 | Where | What |
 |---|---|
 | `src/lib/cache.ts` | Which pages a content change dates; the shared `contentCache` memo; `SITEMAP_PATHS` |
