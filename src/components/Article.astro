@@ -320,6 +320,13 @@ const jsonLd = [
     mountReadingProgress();
   </script>
 
+  <script>
+    import { rememberOnLocaleSwitch, restoreAfterLocaleSwitch } from "~/lib/langScroll";
+
+    restoreAfterLocaleSwitch();
+    rememberOnLocaleSwitch();
+  </script>
+
   {/* Topics for "Für dich", counted only with the "Komfort" consent —
       see lib/interests.ts. The data rides in an attribute because a
       bundled script cannot take `define:vars`. */}

@@ -42,8 +42,8 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 40px;
-  height: 40px;
+  width: 52px;
+  height: 52px;
   background: var(--jnl-tile);
   color: var(--color-ink);
   text-decoration: none;

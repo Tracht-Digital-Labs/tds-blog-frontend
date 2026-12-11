@@ -55,7 +55,8 @@ passes `onePerSlug(posts, lang)`, one entry per article in the page's language.
   "aktualisiert" date, interest topics) and `postMeta.ts` (byline fallback, initials, portrait alt, the long date,
   word count, reading minutes). The print view, cards, hero and OG card read the same `postMeta` helpers.
 
-- **`ArticleSidebar.astro`:** fixed collapsible left nav (lg+), a 64 px icon rail when collapsed. **Collapsed by
+- **`ArticleSidebar.astro`:** fixed collapsible left nav (lg+), a 64 px icon rail when collapsed. Its open content keeps
+  the open width while the width animates and is clipped (`overflow: hidden`), never reflowed into the narrowing rail. **Collapsed by
   default**; only `reader_sidenav` = `"open"` (tds-shared prefs; old key `tds-blog-sidenav`) opens it. The pre-paint
   restore sits in `Layout.astro` as the first child of `#page-shift` (a script beside the `<aside>` ran too early).
 - **Sections and TOC** (`src/lib/sections.ts`; `blockSections.ts` for block posts): article HTML is split at h2 into
@@ -63,19 +64,22 @@ passes `onePerSlug(posts, lang)`, one entry per article in the page's language.
   (`right: 14px`, z-30); the shell reserves `--toc-w`. Expanded, rows rest small (never dimmed: contrast) and
   grow on `:hover` / `:focus-within`; the in-view row stays full size. Collapsible to a tick rail (`reader_toc`, pre-paint restore);
   collapsed labels show only on hover/focus of a tick. It fades out (`.rail-off`) past the article column.
-- **Back control:** one arrow (`.back-rail`) directly left of the heading (`.title-row`), hanging into the margin on lg+.
+- **Back control:** one 52 px arrow (`.back-rail`) directly left of the heading (`.title-row`), hanging into the margin on lg+.
 - **The reading column is window-centred on sidebar pages** and never moves when a rail folds
   (`margin-left: -var(--nav-w)` on lg+, symmetric padding, `margin-inline: auto`).
 - **Two widths:** `.article-col` runs at the page's article width (`--tds-shell-article`, between the rails). Only
   body text sits at the reading measure (`--read-w: 38rem`): section headings, each prose block, product embeds. The
   header (`.article-header`: category, title, author; its lede capped at 48rem), the cover (`.article-cover`), a
   figure or a picture alone in a paragraph, and the panels after the article take the full column.
-- **Floating reading tools** (`.reader-tools`): zoom, focus mode, print. lg+: a column left of the text on a sticky
+- **Floating reading tools** (`.reader-tools`): zoom, focus mode, print, light/dark (the article's only theme toggle on
+  lg+; the sidebar carries none). lg+: a column left of the text on a sticky
   anchor; below lg: a cluster bottom right above `--tds-bottom-lane` / `--tds-right-lane`. Zoom sets `--reader-zoom`
   on `<html>` (0.9–1.4, `reader_zoom`, pre-paint restore) and scales `.article-zoom` with CSS `zoom`.
 - **Behaviour lives in `src/lib/`:** `readerTools.ts` (`mountFocusMode`, `mountReaderZoom`), `articleNav.ts`
   (`mountArticleNav`: folding rail, collapsible sections, scroll spy, rail fade) and `readingProgress.ts`
   (`mountReadingProgress`), called from `Article.astro`'s scripts and tested in jsdom next to them.
+- **Language switch keeps the place** (`lib/langScroll.ts`): the click stores "section n, this far through it" for the
+  twin in sessionStorage; the twin restores it once (and again after webfonts). Outside the article: share of the page.
 - Markdown bodies use `set:html` (admin-authored). If user content ever ships, sanitise.
 
 ## Reader focus mode

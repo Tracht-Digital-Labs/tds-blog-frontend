@@ -14,9 +14,8 @@
  * Beliebte Tags · Aktuelle Themen). The vertical layout renders the
  * Entdecken group as inline grouped lists rather than a flyout. All of it
  * lives under `sidebar-hide-collapsed`, so the collapsed icon rail stays
- * the same minimal toggle + theme + CTA.
+ * the same minimal toggle + CTA (the theme toggle sits in the reading tools).
  */
-import { themeToggleMarkup } from "@tracht-digital-labs/tds-shared/dom";
 import { propertyContact } from "@tracht-digital-labs/tds-shared/nav";
 import {
   primaryNav,
@@ -112,15 +111,6 @@ const contact = propertyContact(lang);
       )
     )}
   </nav>
-
-  <div class="flex justify-center mb-3 mt-3">
-    <Fragment
-      set:html={themeToggleMarkup({
-        labelToDark: lang === "en" ? "Switch to dark mode" : "Auf Dunkel umschalten",
-        labelToLight: lang === "en" ? "Switch to light mode" : "Auf Hell umschalten",
-      })}
-    />
-  </div>
 
   <div class="tds-lang-toggle mb-2.5 sidebar-hide-collapsed" role="group" aria-label="Sprache / Language">
     <a href={langHrefs.de} hreflang="de" data-locale-link="de" class={lang === "de" ? "on" : ""} aria-current={lang === "de" ? "true" : undefined}>DE</a>

@@ -75,10 +75,19 @@
 /* Shelves: room for the page blocks. */
 .tds-grid-auto.jnl-mosaic.jnl-shelf,
 .jnl-stack.jnl-shelf {
-  gap: calc(var(--tds-gutter) * 0.9) calc(var(--tds-gutter) * 0.9);
-  filter: none;
+  --shelf-gap: calc(var(--tds-gutter) * 0.9);
+  gap: var(--shelf-gap);
   padding-right: 24px;
   padding-bottom: 24px;
+}
+/* At most three books a row (2026-12-12): on a wide screen auto-fill opened a
+   fourth and fifth column of narrow cards. A track is never narrower than a
+   third of the shelf; below that the shared minimum still applies. */
+.tds-grid-auto.jnl-mosaic.jnl-shelf {
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, max(var(--tds-grid-min), (100% - 2 * var(--shelf-gap)) / 3)), 1fr)
+  );
 }
 /* A list row as a lying book: the spine stays left, the pages under it. */
 .jnl-stack.jnl-shelf { row-gap: 1.25rem; }
