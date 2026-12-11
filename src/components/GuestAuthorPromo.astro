@@ -1,0 +1,51 @@
+---
+/**
+ * The call for guest authors (2026-12-11).
+ *
+ * Experts who write for small and mid-sized businesses get their article in
+ * front of the Ratgeber's readers, under their own name and author page (every
+ * CMS author has one, `pages/autor/[slug].astro`). The request goes by mail:
+ * the topic is agreed before anyone writes, so the band asks for the topic,
+ * not a finished text.
+ *
+ * The navy band after the bordeaux tools promo; it shares that band's type
+ * (`styles/global/promo-band.css`). The address comes from `siteConfig.email`.
+ */
+import { siteConfig } from "~/lib/seo";
+
+interface Props {
+  lang?: "de" | "en";
+}
+
+const { lang = "de" } = Astro.props;
+
+const copy = {
+  de: {
+    eyebrow: "Gastautoren",
+    heading: "Gastbeitrag im Ratgeber schreiben",
+    body: "Sie kennen sich mit einem Thema aus, das kleine und mittlere Betriebe betrifft? Erhöhen Sie Ihre Reichweite mit einem Gastbeitrag: Ihr Artikel erscheint unter Ihrem Namen und mit eigenem Autorenprofil. Schicken Sie vorab Ihr Thema und zwei, drei Sätze zum Inhalt.",
+    link: "Jetzt Thema vorschlagen",
+    subject: "Gastbeitrag im Ratgeber",
+  },
+  en: {
+    eyebrow: "Guest authors",
+    heading: "Write a guest post for the Ratgeber",
+    body: "Do you know a subject that matters to small and mid-sized businesses? Grow your reach with a guest post: your article appears under your name, with an author profile of your own. Send your topic and two or three sentences on the content first.",
+    link: "Suggest a topic now",
+    subject: "Guest post for the Ratgeber",
+  },
+}[lang];
+
+const href = `mailto:${siteConfig.email}?subject=${encodeURIComponent(copy.subject)}`;
+---
+
+<aside class="promo-band jnl-band jnl-tone-navy" aria-labelledby="guest-author-heading">
+  <div class="tds-shell">
+    <p class="promo-band__eyebrow">{copy.eyebrow}</p>
+    <h2 id="guest-author-heading" class="promo-band__heading">{copy.heading}</h2>
+    <p class="promo-band__body">{copy.body}</p>
+    <p class="promo-band__all">
+      <a href={href} class="promo-band__link" data-track="blog-guest-author">{copy.link}</a>
+    </p>
+  </div>
+</aside>

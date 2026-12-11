@@ -67,7 +67,7 @@ describe("page ground", () => {
 });
 
 describe("no margin between blocks", () => {
-  it.each([".post-row", ".sidenav button.sidenav-item", ".toc a", ".tools-promo"])(
+  it.each([".post-row", ".sidenav button.sidenav-item", ".toc a", ".promo-band"])(
     "%s declares no margin",
     (selector) => {
       expect(blocksOf(selector)).not.toMatch(/\bmargin(-[a-z]+)?\s*:/);
