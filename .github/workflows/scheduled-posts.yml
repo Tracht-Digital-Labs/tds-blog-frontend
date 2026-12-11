@@ -1,0 +1,35 @@
+name: Scheduled posts (every 15 minutes)
+
+# A post saved in the panel with a later publication date is hidden until
+# then, and nothing happens at that moment by itself: no cron runs on the API
+# host. This job asks the API to announce every post whose time has come
+# (`POST /blog-cms/scheduled`, tds-ext-blog-cms-pkg). The API rebuilds those
+# pages in this site's page cache and marks the posts, so a call with nothing
+# due does nothing. The route needs no credential: it only acts on posts that
+# are public already.
+#
+# GitHub may start a scheduled run several minutes late under load, and it
+# pauses scheduled workflows after 60 days without repository activity.
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: scheduled-posts
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Announce due posts
+        run: |
+          curl --silent --show-error --fail-with-body --max-time 60 \
+            --retry 2 --retry-delay 20 --retry-all-errors \
+            -X POST -H "Accept: application/json" \
+            https://api.tracht-digital.de/blog-cms/scheduled
