@@ -48,6 +48,13 @@ export const siteConfig = {
      * sites name one person.
      */
     personId: "https://freelance.tracht-digital.de/#julian",
+    /** The freelance profile with his projects, career and certificates. */
+    profileUrl: "https://freelance.tracht-digital.de/",
+    /**
+     * The year his career in software development starts: the earliest year
+     * of the career on the freelance profile (`careerStartYear` there).
+     */
+    careerStartYear: 2018,
   },
   /**
    * Verified postal code + locality (matches the landingpage Impressum).
