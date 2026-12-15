@@ -19,6 +19,7 @@ import ArticleNeighbours from "~/components/article/ArticleNeighbours.astro";
 import ArticleSection from "~/components/article/ArticleSection.astro";
 import ArticleToc from "~/components/article/ArticleToc.astro";
 import AuthorBio from "~/components/article/AuthorBio.astro";
+import { authorCredentials } from "~/lib/authorCredentials";
 import ReaderTools from "~/components/article/ReaderTools.astro";
 import { LABELS } from "~/components/article/labels";
 import { adsConfig, effectiveAdsMode, blogSnippets } from "~/lib/content-api";
@@ -268,7 +269,7 @@ const jsonLd = [
       <div class="jnl-article-end">
         <ArticleContact href={contactUrl} labels={labels} />
 
-        <AuthorBio author={byline} fallback={!post.author} lang={lang} labels={labels} />
+        <AuthorBio author={byline} fallback={!post.author} lang={lang} labels={labels} credentials={authorCredentials(post.author?.slug, lang)} />
 
         {/* Products before the related articles: the reader who has finished
             the piece is at their most interested here, and the related strip
