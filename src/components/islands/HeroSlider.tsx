@@ -146,8 +146,15 @@ export default function HeroSlider({
         // Now it is a drag, not a click: take the pointer so a release outside
         // the stage still lands in endDrag. Retargeting the trailing click is
         // harmless here — onClickCapture suppresses it anyway.
-        e.currentTarget.setPointerCapture?.(e.pointerId);
-        captured.current = true;
+        // It throws NotFoundError when the pointer is no longer active (a
+        // pointercancel that raced this move). The drag then goes on without
+        // capture, and onPointerLeave stays the way out.
+        try {
+          e.currentTarget.setPointerCapture?.(e.pointerId);
+          captured.current = true;
+        } catch {
+          captured.current = false;
+        }
       }
       setDragDX(dx);
     },
