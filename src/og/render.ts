@@ -78,7 +78,8 @@ function splitForAccent(title: string): { head: string; accent: string } {
   return { head: trimmed.slice(0, idx), accent: trimmed.slice(idx + 1) };
 }
 
-export async function renderOgPng(opts: OgOptions): Promise<Buffer> {
+/** The card as SVG, before rasterising: what `render.test.ts` measures. */
+export async function renderOgSvg(opts: OgOptions): Promise<string> {
   const { lato } = loadFonts();
 
   const { head, accent } = splitForAccent(opts.title);
@@ -87,13 +88,17 @@ export async function renderOgPng(opts: OgOptions): Promise<Buffer> {
 
   const wordmark = "Tracht Digital · Ratgeber";
 
-  const svg = await satori(
+  return satori(
     {
       type: "div",
       props: {
         style: {
           width: "1200px",
           height: "630px",
+          // Satori 0.66 sizes boxes as content-box: without this the 72px padding
+          // is added to the 630px height and the footer row (date, author,
+          // wordmark) is drawn below the card (2026-12-17).
+          boxSizing: "border-box",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
@@ -246,10 +251,11 @@ export async function renderOgPng(opts: OgOptions): Promise<Buffer> {
       ],
     },
   );
+}
 
-  const png = new Resvg(svg, {
+export async function renderOgPng(opts: OgOptions): Promise<Buffer> {
+  const svg = await renderOgSvg(opts);
+  return new Resvg(svg, {
     fitTo: { mode: "width", value: 1200 },
   }).render().asPng();
-
-  return png;
 }
