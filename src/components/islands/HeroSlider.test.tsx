@@ -6,8 +6,8 @@ import HeroSlider, { type SliderPost } from "./HeroSlider";
 
 /**
  * The hero slider's links were unclickable in production and nothing here
- * could have seen it: jsdom implements `setPointerCapture` as a no-op and does
- * not reproduce the retargeting that broke them. So this suite guards the
+ * could have seen it: jsdom does not reproduce the retargeting of the trailing
+ * click that broke them. So this suite guards the
  * mechanism from BOTH sides — a source assertion on where capture is taken,
  * plus behaviour for the click-suppression that surrounds it.
  */
@@ -115,6 +115,25 @@ describe("HeroSlider, links", () => {
 
     pointer(stage, "pointerdown", 300);
     pointer(stage, "pointermove", 120);
+    pointer(stage, "pointerup", 120);
+
+    const click = new MouseEvent("click", { bubbles: true, cancelable: true });
+    cta.dispatchEvent(click);
+    expect(click.defaultPrevented).toBe(true);
+  });
+
+  it("keeps the drag going when the pointer can no longer be captured", () => {
+    render(<HeroSlider latest={posts} popular={posts} lang="de" />);
+    const stage = document.querySelector(".hero-stage") as HTMLElement;
+    const cta = screen.getAllByText("Artikel lesen")[0].closest("a") as HTMLAnchorElement;
+    // What a browser does after a pointercancel raced the move (and jsdom 31 for
+    // a synthetic pointer): NotFoundError, which must not abort the handler.
+    stage.setPointerCapture = () => {
+      throw new DOMException("No active pointer with the given id", "NotFoundError");
+    };
+
+    pointer(stage, "pointerdown", 300);
+    expect(() => pointer(stage, "pointermove", 120)).not.toThrow();
     pointer(stage, "pointerup", 120);
 
     const click = new MouseEvent("click", { bubbles: true, cancelable: true });
