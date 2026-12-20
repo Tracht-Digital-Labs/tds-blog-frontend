@@ -122,6 +122,26 @@ describe("a post that exists only in the other language", () => {
     await resolveLocalizedPost("hallo-welt", "de");
     expect(mockText).toHaveBeenCalledWith("Hello", "de", "en");
   });
+
+  it("drops the answer blocks, which are written in the other language", async () => {
+    // An English short answer on a German page, or an English shop slug that
+    // resolves to nothing in the German catalogue.
+    const answers = {
+      shortAnswer: "Yes, from €490.",
+      relatedProduct: "website-check-en",
+      faq: [{ question: "How long?", answer: "Two weeks." }],
+    };
+    for (const bodyFormat of ["markdown", "blocks"]) {
+      serve({ en: post({ lang: "en", bodyFormat, body: bodyFormat === "blocks" ? '{"blocks":[]}' : "x", ...answers }) });
+      mockText.mockResolvedValue("Hallo");
+      mockHtml.mockResolvedValue("<p>x</p>");
+
+      const result = await resolveLocalizedPost("hallo-welt", "de");
+      expect(result?.post.shortAnswer, bodyFormat).toBeNull();
+      expect(result?.post.relatedProduct, bodyFormat).toBeNull();
+      expect(result?.post.faq, bodyFormat).toEqual([]);
+    }
+  });
 });
 
 describe("the build never breaks", () => {

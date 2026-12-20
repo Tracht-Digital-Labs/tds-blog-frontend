@@ -1,0 +1,33 @@
+---
+import ArticleSection from "./ArticleSection.astro";
+import type { FaqEntry } from "~/lib/articleFaq";
+
+/**
+ * The FAQ the editor entered for the post, as the article's last section.
+ *
+ * Plain text, exactly as the FAQPage node carries it: Google withdraws a FAQ
+ * rich result when the marked-up answer differs from the visible one.
+ */
+interface Props {
+  id: string;
+  heading: string;
+  items: FaqEntry[];
+}
+
+const { id, heading, items } = Astro.props;
+---
+
+<ArticleSection id={id} heading={heading}>
+  <div class="tds-prose">
+    {
+      items.map((item) => (
+        <>
+          <h3>{item.q}</h3>
+          {item.a.split(/\n\s*\n/).map((para) => (
+            <p>{para.trim()}</p>
+          ))}
+        </>
+      ))
+    }
+  </div>
+</ArticleSection>

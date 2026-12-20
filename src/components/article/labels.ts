@@ -26,6 +26,11 @@ export interface ArticleLabels {
   contactHead: string;
   contactLead: string;
   contactCta: string;
+  shortAnswer: string;
+  faqHead: string;
+  serviceHead: string;
+  serviceFrom: string;
+  serviceCta: string;
 }
 
 export const LABELS: Record<"de" | "en", ArticleLabels> = {
@@ -57,6 +62,11 @@ export const LABELS: Record<"de" | "en", ArticleLabels> = {
     contactLead:
       "Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg entwickelt Websites, Onlineshops und individuelle Lösungen für Selbstständige sowie kleine und mittlere Unternehmen.",
     contactCta: "Unverbindlich anfragen",
+    shortAnswer: "Kurz gesagt",
+    faqHead: "Häufige Fragen",
+    serviceHead: "Passende Leistung",
+    serviceFrom: "ab",
+    serviceCta: "Leistung ansehen",
   },
   en: {
     back: "All posts",
@@ -86,5 +96,10 @@ export const LABELS: Record<"de" | "en", ArticleLabels> = {
     contactLead:
       "I build websites, online shops and custom solutions for freelancers and small and mid-sized businesses, based in Schwarzenbek near Hamburg.",
     contactCta: "Get in touch",
+    shortAnswer: "In short",
+    faqHead: "Frequently asked questions",
+    serviceHead: "Matching service",
+    serviceFrom: "from",
+    serviceCta: "View the service",
   },
 };

@@ -13,12 +13,14 @@ import TagList from "~/components/TagList.astro";
 import AdSlot from "~/components/AdSlot.astro";
 import BlockRenderer from "~/components/BlockRenderer.astro";
 import ProductEmbed from "~/components/ProductEmbed.astro";
-import ArticleContact from "~/components/article/ArticleContact.astro";
+import ArticleFaq from "~/components/article/ArticleFaq.astro";
 import ArticleHeader from "~/components/article/ArticleHeader.astro";
 import ArticleNeighbours from "~/components/article/ArticleNeighbours.astro";
 import ArticleSection from "~/components/article/ArticleSection.astro";
 import ArticleToc from "~/components/article/ArticleToc.astro";
 import AuthorBio from "~/components/article/AuthorBio.astro";
+import RelatedService from "~/components/article/RelatedService.astro";
+import ShortAnswer from "~/components/article/ShortAnswer.astro";
 import { authorCredentials } from "~/lib/authorCredentials";
 import ReaderTools from "~/components/article/ReaderTools.astro";
 import { LABELS } from "~/components/article/labels";
@@ -34,7 +36,7 @@ import {
 import { blogPostingSchema, breadcrumbSchema, faqPageSchema, organizationSchema } from "~/lib/jsonld";
 import { imageHints } from "~/lib/imageCatalog";
 import { splitProductShortcodes } from "~/lib/productShortcodes";
-import { faqFromSections } from "~/lib/articleFaq";
+import { faqForSchema, faqOf, relatedProductOf, shortAnswerOf } from "~/lib/articleAnswer";
 import { splitSections } from "~/lib/sections";
 import { splitBlockSections } from "~/lib/blockSections";
 import { authorHref, categoryHref } from "~/lib/nav";
@@ -77,13 +79,23 @@ const printHref = `${pfx}/${post.slug}/print`;
 // level-2 headings; the body of each is rendered format-appropriately below.
 const mdSplit = isBlocks ? { intro: "", sections: [] } : splitSections(bodyHtml);
 const blkSplit = isBlocks ? splitBlockSections(blocks) : { intro: [], sections: [] };
-const sections = (isBlocks ? blkSplit.sections : mdSplit.sections).map((s) => ({ id: s.id, heading: s.heading }));
+// The editor's FAQ (blog-cms `faq`) is the article's last section and joins
+// the contents rail like any other.
+const faqItems = faqOf(post);
+// Its own id: a markdown "## Häufige Fragen" section in the same post slugifies
+// to "haeufige-fragen".
+const faqSection = { id: "artikel-faq", heading: labels.faqHead };
+const sections = [
+  ...(isBlocks ? blkSplit.sections : mdSplit.sections).map((s) => ({ id: s.id, heading: s.heading })),
+  ...(faqItems.length > 0 ? [faqSection] : []),
+];
+const shortAnswer = shortAnswerOf(post);
 // `{{produkt:slug}}` paragraphs become product cards between the prose parts
 // (see productShortcodes.ts).
 const introParts = splitProductShortcodes(mdSplit.intro);
 const sectionParts = mdSplit.sections.map((sec) => ({ ...sec, parts: splitProductShortcodes(sec.html) }));
-// The article's own FAQ section, as FAQPage — from the rendered text only.
-const faq = isBlocks ? [] : faqFromSections(mdSplit.sections);
+// FAQPage: the editor's FAQ, else the article's own FAQ section (rendered text).
+const faq = faqForSchema(post, isBlocks ? [] : mdSplit.sections);
 const showToc = sections.length >= 2;
 
 const { newer, older } = chronologicalNeighbours(posts, post.slug);
@@ -221,6 +233,7 @@ const jsonLd = [
         <ReaderTools printHref={printHref} labels={labels} />
 
         <div class="article-zoom mt-4 pb-10">
+          {shortAnswer && <ShortAnswer text={shortAnswer} labels={labels} />}
           {isBlocks ? (
             blkSplit.intro.length > 0 && (
               <BlockRenderer blocks={blkSplit.intro} ads={ads} showAds={showBlockAds} lang={lang} snippets={snippets} dropCap />
@@ -254,6 +267,7 @@ const jsonLd = [
                   )}
                 </ArticleSection>
               ))}
+          {faqItems.length > 0 && <ArticleFaq id={faqSection.id} heading={faqSection.heading} items={faqItems} />}
           {showManualAds && ads.slotEndArticle && (
             <AdSlot client={ads.publisherId} slot={ads.slotEndArticle} lang={lang} />
           )}
@@ -267,7 +281,7 @@ const jsonLd = [
           panel at all. `focus-hide` stays per panel, because reader focus mode
           removes every piece of chrome. */}
       <div class="jnl-article-end">
-        <ArticleContact href={contactUrl} labels={labels} />
+        <RelatedService slug={relatedProductOf(post)} lang={lang} contactHref={contactUrl} labels={labels} />
 
         <AuthorBio author={byline} fallback={!post.author} lang={lang} labels={labels} credentials={authorCredentials(post.author?.slug, lang)} />
 
