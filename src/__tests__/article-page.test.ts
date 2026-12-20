@@ -82,3 +82,26 @@ describe("article shelves", () => {
     expect(css).toMatch(/\.tds-grid-auto\.jnl-mosaic\.jnl-shelf\s*\{[^}]*\(100% - 2 \* var\(--shelf-gap\)\) \/ 3/);
   });
 });
+
+describe("the answer blocks (2026-12)", () => {
+  const article = code(read("components", "Article.astro"));
+
+  it("renders the short answer and the FAQ only when the post carries them", () => {
+    expect(article).toMatch(/\{shortAnswer && <ShortAnswer /);
+    expect(article).toMatch(/\{faqItems\.length > 0 && <ArticleFaq /);
+  });
+
+  it("puts the matching service where the contact panel was, with that panel as its fallback", () => {
+    expect(article).toMatch(/<RelatedService slug=\{relatedProductOf\(post\)\}/);
+    expect(article).not.toMatch(/<ArticleContact /);
+    expect(code(read("components", "article", "RelatedService.astro"))).toMatch(/<ArticleContact href=\{contactHref\}/);
+  });
+
+  it("shows the FAQ as plain text, the same text the FAQPage node carries", () => {
+    expect(code(read("components", "article", "ArticleFaq.astro"))).not.toContain("set:html");
+  });
+
+  it("takes the from-price from our own offers only, never from an affiliate quote", () => {
+    expect(code(read("components", "article", "RelatedService.astro"))).toMatch(/fromPrice\(product\)/);
+  });
+});

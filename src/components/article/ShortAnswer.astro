@@ -1,0 +1,33 @@
+---
+import { inline } from "~/lib/renderBlock";
+import type { ArticleLabels } from "./labels";
+
+/**
+ * The short answer above the first paragraph: 2–3 sentences that answer the
+ * title's question, so a reader (and an answer engine) has it without the full
+ * text. Inline markdown, so it may link to the service or its prices.
+ */
+interface Props {
+  text: string;
+  labels: ArticleLabels;
+}
+
+const { text, labels } = Astro.props;
+---
+
+<div class="tds-prose">
+  <aside class="tds-callout tds-callout--tip short-answer" aria-label={labels.shortAnswer}>
+    <p><strong>{labels.shortAnswer}:</strong> <Fragment set:html={inline(text)} /></p>
+  </aside>
+</div>
+
+<style>
+  /* The callout's own spacing, minus the top margin: it follows the reader
+     tools directly. */
+  .short-answer {
+    margin-top: 0;
+  }
+  .short-answer p {
+    margin: 0;
+  }
+</style>

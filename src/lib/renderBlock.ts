@@ -11,7 +11,8 @@ import { renderMarkdown } from "./marked";
  * (`custom`) are handled by `BlockRenderer.astro`, not here — this returns "".
  */
 
-function inline(md: string): string {
+/** Inline markdown (links, emphasis) without a wrapping paragraph. */
+export function inline(md: string): string {
   return marked.parseInline(md ?? "", { async: false }) as string;
 }
 

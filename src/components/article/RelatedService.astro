@@ -1,0 +1,66 @@
+---
+import { formatPrice } from "@tracht-digital-labs/tds-shared/format";
+
+import ArticleContact from "./ArticleContact.astro";
+import type { ArticleLabels } from "./labels";
+import { fromPrice } from "~/lib/articleAnswer";
+import { getShopProduct } from "~/lib/shop-api";
+
+/**
+ * "Passende Leistung": the shop service the editor linked to the post, with
+ * its name, teaser and from-price, read from the shop catalogue at render time
+ * (never copied into the article). It takes the place of the general contact
+ * panel; when the post links no service, or the shop does not answer, that
+ * panel renders as before.
+ *
+ * The price is the lowest of our OWN offers (see `fromPrice`). An own price
+ * changes only when the sale terms do, so a cached article may carry it;
+ * affiliate prices still never appear on the journal.
+ */
+interface Props {
+  slug: string | null;
+  lang: "de" | "en";
+  contactHref: string;
+  labels: ArticleLabels;
+}
+
+const { slug, lang, contactHref, labels } = Astro.props;
+
+const product = slug ? await getShopProduct(slug, lang) : null;
+const price = product ? fromPrice(product) : null;
+---
+
+{
+  product ? (
+    <aside
+      class="focus-hide jnl-panel jnl-tone-accent flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+      aria-label={labels.serviceHead}
+    >
+      <div>
+        <p class="eyebrow mb-1.5">{labels.serviceHead}</p>
+        <p class="font-semibold">
+          {product.title}
+          {price && (
+            <span class="whitespace-nowrap">
+              {" · "}
+              {labels.serviceFrom} {formatPrice(price.cents, price.currency, lang)}
+            </span>
+          )}
+        </p>
+        <p class="text-sm text-[var(--color-muted)] mt-1" style="max-width: 52ch; text-wrap: pretty;">
+          {product.teaser}
+        </p>
+      </div>
+      <div class="flex flex-col items-start sm:items-end gap-2 shrink-0">
+        <a href={product.url} class="btn-flat" data-track="article-service">
+          <span>{labels.serviceCta}</span>
+        </a>
+        <a href={contactHref} class="link-underline text-sm" data-track="article-contact">
+          {labels.contactCta}
+        </a>
+      </div>
+    </aside>
+  ) : (
+    <ArticleContact href={contactHref} labels={labels} />
+  )
+}

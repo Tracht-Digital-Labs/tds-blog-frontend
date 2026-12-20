@@ -59,6 +59,12 @@ interface ListResponse {
 export type FullPost = BlogPost & {
   /** Editor-maintained `<meta name="description">`; null falls back to the excerpt. */
   metaDescription?: string | null;
+  /** 2–3 sentences shown above the text (blog-cms 0.3.11); null when unset. */
+  shortAnswer?: string | null;
+  /** Shop slug of the matching service, in this post's language. */
+  relatedProduct?: string | null;
+  /** Editor-entered questions, shown at the end and marked up as FAQPage. */
+  faq?: { question: string; answer: string }[];
 };
 
 /**

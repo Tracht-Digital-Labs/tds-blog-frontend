@@ -45,6 +45,18 @@ function isBlocks(post: BlogPost): boolean {
   return (post as { bodyFormat?: string }).bodyFormat === "blocks";
 }
 
+/**
+ * The answer blocks are dropped from a build-time translation, like the meta
+ * description: they are authored in the other language, and the shop slug of a
+ * service differs between DE and EN. The save-time sync supplies them with a
+ * stored translation.
+ */
+const WITHOUT_ANSWER_BLOCKS: Pick<FullPost, "shortAnswer" | "relatedProduct" | "faq"> = {
+  shortAnswer: null,
+  relatedProduct: null,
+  faq: [],
+};
+
 export async function resolveLocalizedPost(
   slug: string,
   lang: "de" | "en",
@@ -88,6 +100,7 @@ export async function resolveLocalizedPost(
         title: title ?? src.title,
         excerpt: excerpt ?? src.excerpt,
         metaDescription: null,
+        ...WITHOUT_ANSWER_BLOCKS,
       },
       bodyHtml: "",
       blocks: parseBlocks(src.body),
@@ -105,7 +118,7 @@ export async function resolveLocalizedPost(
 
   const ok = title !== null && bodyHtml !== null;
   return {
-    post: { ...src, lang, title: title ?? src.title, excerpt: excerpt ?? src.excerpt },
+    post: { ...src, lang, title: title ?? src.title, excerpt: excerpt ?? src.excerpt, ...WITHOUT_ANSWER_BLOCKS },
     bodyHtml: bodyHtml ?? srcHtml,
     blocks: null,
     translated: ok,

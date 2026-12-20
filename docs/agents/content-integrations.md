@@ -30,11 +30,13 @@ Two placements read the same public endpoints, fail-soft, memoised per cache gen
 
 A markdown article's `## Häufige Fragen` / `## Frequently asked questions` section becomes a `FAQPage` node
 (`src/lib/articleFaq.ts`): each `###` is a question, built from the rendered HTML so markup and page never differ.
+An editor FAQ (see below) takes precedence, so a page carries one `FAQPage` at most.
 
 Decisions, not details:
 
-- **No price is rendered here.** Offers pass with `priceCents` and `priceCheckedAt` nulled (a 24-hour price would need
-  constant rebuilds).
+- **No price on embedded products.** Inline and slot offers pass with `priceCents` and `priceCheckedAt` nulled (a
+  24-hour affiliate price would need constant rebuilds). The one exception is the from-price of the "Passende Leistung"
+  panel below (decision 2026-12-15): it counts only our **own** offers, whose price never goes stale.
 - **`ProductSlot` is not built on `AdSlot`.** AdSlot is AdSense-specific and consent-gated; a product slot loads and sets
   nothing. Only the labelling is shared.
 - **Never rebuild an affiliate URL.** `offer.url` already points at the shop's `/go/{id}`; `attributeOffers()` only
@@ -45,6 +47,20 @@ Decisions, not details:
 These routes are under `/content/shop`. A site key carrying **scopes** passes only the prefixes it lists, so a blog key
 scoped to `/content/blog` is rejected and the fail-soft slot renders nothing. Add `/content/shop` to the blog
 connection's scopes, or reissue the key without scopes.
+
+## Answer blocks (blog-cms `shortAnswer`, `relatedProduct`, `faq`)
+
+Optional per post and language; a post without them renders as before. Logic in `src/lib/articleAnswer.ts`.
+
+- **Kurzantwort** (`article/ShortAnswer.astro`): a `.tds-callout--tip` above the first paragraph, inline markdown so it
+  may link to the service or its prices.
+- **Passende Leistung** (`article/RelatedService.astro`): replaces the contact panel at the article end. Name, teaser
+  and URL come from `getShopProduct(relatedProduct, lang)` at render time, the from-price is the lowest own-offer
+  price (`fromPrice`). An unlinked post, an unknown slug or an unreachable shop renders the old contact panel.
+- **FAQ** (`article/ArticleFaq.astro`): the last article section (id `artikel-faq`, in the contents rail), plain
+  text, the same text as its `FAQPage` node.
+- A build-time translation (`localizedPost.ts`) drops all three, like the meta description: they are written in the
+  other language, and DE and EN shop slugs differ.
 
 ## Authors
 
