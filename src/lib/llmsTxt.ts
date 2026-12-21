@@ -76,7 +76,7 @@ export function renderLlmsTxt(input: LlmsInput): string {
   out("## Über");
   out();
   out("- Autor: Julian Tracht, Inhaber und Entwickler, Tracht Digital Solutions");
-  out("- Standort: Schwarzenbek bei Hamburg, Deutschland");
+  out("- Standort: Schwarzenbek, Deutschland");
   out("- Sprachen: Deutsch (Standard), Englisch");
   out(`- Deutsch: ${absolute("/")}`);
   out(`- English: ${absolute("/en/")}`);
