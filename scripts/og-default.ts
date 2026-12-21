@@ -30,7 +30,7 @@ const png = await renderOgPng({
   category: "TDS Journal",
   publishedAt: null,
   lang: "de",
-  dateLabel: "Schwarzenbek bei Hamburg",
+  dateLabel: "Schwarzenbek",
   author: "Tracht Digital Solutions",
 });
 

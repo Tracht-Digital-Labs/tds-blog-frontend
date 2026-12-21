@@ -29,7 +29,7 @@ export const siteConfig = {
    */
   description: {
     de: "Praxisnahe Artikel über Digitalisierung für Unternehmen, Webentwicklung und Automatisierung, der Ratgeber von Tracht Digital Solutions mit Sitz in Schwarzenbek.",
-    en: "Hands-on articles on digitalization for businesses, web development and automation by Tracht Digital Solutions, based in Schwarzenbek near Hamburg.",
+    en: "Hands-on articles on digitalization for businesses, web development and automation by Tracht Digital Solutions, based in Schwarzenbek.",
   },
   blogName: {
     de: "Ratgeber von Tracht Digital Solutions",
