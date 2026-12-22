@@ -32,6 +32,7 @@ import {
   splashScript,
   themeBootstrapScript,
 } from "@tracht-digital-labs/tds-shared/astro";
+import { seasonBootScript } from "@tracht-digital-labs/tds-shared/seasons";
 import { siteConfig } from "~/lib/seo";
 import { isExcluded } from "~/lib/sitemapExclusions";
 import { cookieBannerEnabled, adsConfig } from "~/lib/content-api";
@@ -228,6 +229,9 @@ const showConsent =
         properties: one key, one implementation. Must stay `is:inline` and stay
         in <head> so it runs before the body parses. */}
     <script is:inline set:html={themeBootstrapScript} />
+    {/* The holiday season by the visitor's own date (tds-shared seasons, 2026-12-22):
+        sets html[data-season] before the first paint; the cache never carries one. */}
+    {!bare && <script is:inline set:html={seasonBootScript()} />}
     {/* First-load splash, once per tab session (tds-shared splashScript, 2026-12-02). */}
     {!bare && <script is:inline set:html={splashScript} />}
     {/* Errors shake: a refused field, an alert appearing, the button that sent it (tds-shared). */}
@@ -425,6 +429,14 @@ const showConsent =
 
     {/* Besucher-Statistik: nothing until the reader agrees to "Statistik" in
         the banner; withdrawing deletes the ids. A bare page opts out on <body>. */}
+    {!bare && (
+      <script>
+        // The season's magic word (tds-shared seasons); does nothing outside a season.
+        import { mountSeasonEggs } from "@tracht-digital-labs/tds-shared/seasons";
+
+        mountSeasonEggs();
+      </script>
+    )}
     <script>
       import { startAnalytics } from "@tracht-digital-labs/tds-shared/analytics";
 

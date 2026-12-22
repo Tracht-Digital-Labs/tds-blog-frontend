@@ -23,7 +23,7 @@ npm run audit:geo -- <url>
 - No per-visitor work on a cached route; never memoise a failed read; keep `listAllPosts` unmemoised.
 - `TDS_SITE_KEY` is read from `process.env`, never `import.meta.env` or `PUBLIC_*`.
 - `.htaccess` sets only `Options -Indexes`. All CSS stays inlined.
-- No decorative motion; nothing ships at `opacity: 0`.
+- No decorative motion (one exception, asked for: the holiday seasons from tds-shared, see design.md); nothing ships at `opacity: 0`.
 - Set tokens in tds-shared's surface layer; never re-declare a shared class in `global.css`.
 - Never wrap a `PostCard` in a flex item; `container-type` never on fixed-position ancestors.
 - Hreflang alternates for listings come from `src/lib/alternates.ts`, never a prefix swap.

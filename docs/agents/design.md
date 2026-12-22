@@ -132,6 +132,21 @@ Removed for good: scroll reveal (and the `html.js` flag), the 404's looping anim
 | Cross-page fade (`page-transitions.css`) | Replaces the white flash; opacity only |
 | Index filter and newsletter confirmation (`transitionUpdate`) | They report a result; native View Transitions, no animation library |
 | tds-shared 0.65 quality-of-life layer: press dip on controls, growing `<details>`, eased link colour, `:target` heading flash (`tds-target-flash`) | Answers the reader's own press, open or TOC jump; nothing moves unprompted |
+| Holiday seasons (`tds-season-*`, see below) | Asked for (2026-12-22): the landing page's seasonal themes on the blog too. Only in a season's days, never under reduced motion or the motion switch |
+
+## Holiday seasons (tds-shared `./seasons`, 2026-12-22)
+
+Christmas 1–26 Dec, New Year 27 Dec–6 Jan, Easter Good Friday–Easter Monday, Halloween 24–31 Oct, by the visitor's
+own date (`seasonBootScript()` inline in `<head>`, not on bare pages; the cache never carries a season). Preview:
+`?season=weihnachten|jahreswechsel|ostern|halloween`, `?season=aus`. Everything comes from tds-shared
+(`styles/seasons.css`, the markup functions); `styles/global/seasons.css` only places it.
+
+- **The particles live in the navy hero** (`HeroSlider`: a local scene with a visitor in the sky, behind
+  `.hero-season__content`), because every band is opaque and a scene under the page would never show. On navy the
+  bats fly orange (`--tds-season-bat`). The greeting stands over the hero's heading in coral (6.6:1).
+- **Article pages stay calm:** only the hat on the wordmark (header and sidebar) and the footer's top edge.
+- The magic word (`mountSeasonEggs()`) never collides with the `f` focus shortcut; print hides all of it.
+- `src/__tests__/seasons.test.ts` pins the wiring.
 
 Regression check on the built bundle:
 `npm run build && cat dist/_astro/*.css | grep -o "animation:[^;}]*" | sort -u`. Anything not prefixed `tds-` is new

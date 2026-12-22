@@ -16,6 +16,7 @@
  * 4.32:1; 0.6 is 5.5:1 and still sits below the blurb (0.65) and the links
  * (0.75).
  */
+import { seasonEdgeMarkup } from "@tracht-digital-labs/tds-shared/seasons";
 import { consentLinkMarkup } from "@tracht-digital-labs/tds-shared/dom";
 import NewsletterSignup from "~/components/islands/NewsletterSignup.tsx";
 import { entdeckenLabels, categoryHref, topicsHref, TOOLS_URL, SHOP_URL } from "~/lib/nav";
@@ -115,7 +116,9 @@ const groups =
     pair: besides the fill it re-maps the page tokens inside the footer,
     so hairlines and any shared primitive rendered here read on the dark
     ground instead of keeping the light page's warm line. */}
-<footer class="blog-footer tds-tone-navy" style="padding: 48px 0 28px;">
+<footer class="blog-footer tds-tone-navy tds-season-edge-host" style="padding: 48px 0 28px;">
+  {/* The season along the top edge, only while one is set (tds-shared seasons). */}
+  <Fragment set:html={seasonEdgeMarkup()} />
   <div class="tds-shell">
     <div class="grid gap-9 sm:grid-cols-2 lg:[grid-template-columns:1.4fr_repeat(4,1fr)]">
       <div>
