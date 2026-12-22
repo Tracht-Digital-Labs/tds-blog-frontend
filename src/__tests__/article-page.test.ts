@@ -75,6 +75,24 @@ describe("article chrome", () => {
     expect(css).toMatch(/\.blog-sidebar\s*\{[^}]*overflow:\s*hidden/);
     expect(css).toMatch(/\.blog-sidebar > \.sidebar-hide-collapsed\s*\{[^}]*width:\s*calc\(264px - 2rem\)/);
   });
+
+  it("hangs the sidebar toggle over the edge from outside the clipping aside", () => {
+    const sidebar = read("components", "ArticleSidebar.astro");
+    const markup = sidebar.slice(sidebar.lastIndexOf("---") + 3);
+    const aside = markup.slice(markup.indexOf('<aside class="blog-sidebar'), markup.indexOf("</aside>"));
+    expect(aside).not.toBe("");
+    expect(markup).toContain('id="sidebar-toggle"');
+    expect(aside).not.toContain("sidebar-toggle");
+    expect(css).toMatch(/\.sidebar-toggle\s*\{[^}]*position:\s*fixed[^}]*left:\s*calc\(64px - var\(--sidebar-toggle-size\) \/ 2\)/);
+    expect(css).toMatch(/\.sidebar-toggle\[aria-expanded="true"\]\s*\{[^}]*left:\s*calc\(264px - var\(--sidebar-toggle-size\) \/ 2\)/);
+    expect(css).toMatch(/html\.focus-mode \.sidebar-toggle/);
+  });
+
+  it("gives each sidebar list one heading and keeps counts apart from names", () => {
+    const sidebar = read("components", "ArticleSidebar.astro");
+    expect(sidebar).not.toMatch(/snav-group-head|snav-sub-head/);
+    expect(css).toMatch(/\.blog-sidebar a\.snav-item--count\s*\{[^}]*display:\s*flex[^}]*justify-content:\s*space-between/);
+  });
 });
 
 describe("article shelves", () => {
