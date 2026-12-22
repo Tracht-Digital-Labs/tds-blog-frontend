@@ -431,10 +431,12 @@ const showConsent =
         the banner; withdrawing deletes the ids. A bare page opts out on <body>. */}
     {!bare && (
       <script>
-        // The season's magic word (tds-shared seasons); does nothing outside a season.
-        import { mountSeasonEggs } from "@tracht-digital-labs/tds-shared/seasons";
+        // The season's magic word and its burst on a button press (tds-shared
+        // seasons); both do nothing outside a season.
+        import { mountSeasonEggs, mountSeasonPress } from "@tracht-digital-labs/tds-shared/seasons";
 
         mountSeasonEggs();
+        mountSeasonPress({ also: ".more-cta" });
       </script>
     )}
     <script>

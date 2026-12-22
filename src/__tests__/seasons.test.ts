@@ -12,7 +12,7 @@ describe("holiday seasons (tds-shared seasons)", () => {
     const layout = read("layouts", "Layout.astro");
     expect(layout).toContain("{!bare && <script is:inline set:html={seasonBootScript()} />}");
     expect(layout.indexOf("seasonBootScript()")).toBeLessThan(layout.indexOf("</head>"));
-    expect(layout).toMatch(/\{!bare && \(\s*<script>[\s\S]*?mountSeasonEggs\(\);/);
+    expect(layout).toMatch(/\{!bare && \(\s*<script>[\s\S]*?mountSeasonEggs\(\);\s*mountSeasonPress\(\{ also: "\.more-cta" \}\);/);
   });
 
   it("takes the decoration from tds-shared, never a local copy", () => {
