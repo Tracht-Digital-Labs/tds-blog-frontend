@@ -150,6 +150,11 @@ own date (`seasonBootScript()` inline in `<head>`, not on bare pages; the cache 
   animations on a press): a click on a button fills it briefly with the season's particles, behind its label and
   clipped to its shape, so text stays in front. Hat and footer edge lie behind their host's letters.
 - `src/__tests__/seasons.test.ts` pins the wiring.
+**Hidden figures** (2026-12-22, asked for: other figures on every site): tds-shared `mountSeasonFinds` in `Layout.astro`
+puts the blog's two figures (gingerbread and candy cane, horseshoe and party hat, egg and carrot, cat and spider) into the
+places `lib/seasonFinds.ts` lists: the article's end, the tools and guest-author bands, the RSS page. Hosts never clip and
+are never links; `seasonFinds.test.ts` holds that every place is marked once.
+
 
 Regression check on the built bundle:
 `npm run build && cat dist/_astro/*.css | grep -o "animation:[^;}]*" | sort -u`. Anything not prefixed `tds-` is new

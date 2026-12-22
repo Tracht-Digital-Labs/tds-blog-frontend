@@ -433,10 +433,13 @@ const showConsent =
       <script>
         // The season's magic word and its burst on a button press (tds-shared
         // seasons); both do nothing outside a season.
-        import { mountSeasonEggs, mountSeasonPress } from "@tracht-digital-labs/tds-shared/seasons";
+        import { mountSeasonEggs, mountSeasonFinds, mountSeasonPress } from "@tracht-digital-labs/tds-shared/seasons";
+        import { BLOG_FIND_SPOTS } from "~/lib/seasonFinds";
 
         mountSeasonEggs();
         mountSeasonPress({ also: ".more-cta" });
+        // The season's hidden figures, the blog's own (lib/seasonFinds).
+        mountSeasonFinds({ site: "blog", spots: BLOG_FIND_SPOTS });
       </script>
     )}
     <script>
