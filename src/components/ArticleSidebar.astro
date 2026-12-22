@@ -1,20 +1,20 @@
 ---
 /**
  * Fixed left sidebar for article pages (lg+ only — small screens keep
- * the top nav). From the design-system blog template: logo + wordmark,
- * collapse toggle, search, nav links, DE/EN toggle and the primary
- * CTA. Collapsed it narrows to an icon rail and the CTA becomes a
- * phone icon. It renders COLLAPSED: a first visit gets the quiet icon rail,
- * and only a reader who opened it (`tds-blog-sidenav` = "open") gets it
- * back expanded. That restore lives in Layout, as the first child of
- * `#page-shift` — it has to touch both elements, and from here the wrapper
- * is not parsed yet.
+ * the top nav): wordmark, nav, DE/EN toggle and the primary CTA, with a
+ * collapse toggle that hangs over the sidebar's right edge. Collapsed it
+ * narrows to an icon rail and the CTA becomes a phone icon. It renders
+ * COLLAPSED: a first visit gets the quiet icon rail, and only a reader who
+ * opened it (`reader_sidenav` = "open") gets it back expanded. That restore
+ * lives in Layout, as the first child of `#page-shift` — it has to touch
+ * both elements, and from here the wrapper is not parsed yet.
  *
- * Mirrors the JournalHeader IA: Journal · Entdecken (Kategorien ·
- * Beliebte Tags · Aktuelle Themen). The vertical layout renders the
- * Entdecken group as inline grouped lists rather than a flyout. All of it
- * lives under `sidebar-hide-collapsed`, so the collapsed icon rail stays
- * the same minimal toggle + CTA (the theme toggle sits in the reading tools).
+ * Mirrors the JournalHeader IA: Journal · Entdecken (Aktuelle Themen ·
+ * Kategorien · Beliebte Tags). The vertical layout spells the Entdecken
+ * group out: Aktuelle Themen as a plain link, then one headed section each
+ * for categories and tags; language and CTA sit apart at the foot. All of
+ * it lives under `sidebar-hide-collapsed`, so the collapsed rail keeps only
+ * the CTA (the theme toggle sits in the reading tools).
  */
 import { propertyContact } from "@tracht-digital-labs/tds-shared/nav";
 import {
@@ -40,45 +40,61 @@ const nav = primaryNav(lang);
 const path = Astro.url.pathname;
 const labels = entdeckenLabels(lang);
 const { categories, topTags } = await getTaxonomy(lang);
+// The links stand together at the top; the Entdecken group gives its one
+// link (Aktuelle Themen) to that list, in its place, and its two lists
+// (categories, tags) follow as sections below it.
+const links = nav.map((node) =>
+  node.kind === "link" ? node : { href: topicsHref(lang), label: labels.topics },
+);
+const hasDiscover = nav.some((node) => node.kind === "group");
 // The canonical call, shared with the landingpage and the tools site
 // (tds-shared translations: hero.cta1 / footer.primaryCta). "Termin
 // vereinbaren" promised a scheduled appointment nobody offers — the
 // website deliberately makes no consultation promise at all.
 const cta = lang === "de" ? "Unverbindlich anfragen" : "Get in touch";
-const toggleCollapse = lang === "de" ? "Navigation einklappen" : "Collapse navigation";
+// One name for both states; `aria-expanded` says whether it is open.
+const toggleLabel = lang === "de" ? "Seitennavigation" : "Side navigation";
 // The header's address for the same CTA, in the reader's language.
 const contact = propertyContact(lang);
 ---
 
+{/* The toggle hangs over the sidebar's edge, so it sits outside the clipping
+    <aside>. Its position follows `aria-expanded`, set by the pre-paint restore
+    in Layout and by the click handler below. */}
+<button
+  class="sidebar-toggle"
+  id="sidebar-toggle"
+  aria-controls="article-sidebar"
+  aria-label={toggleLabel}
+  aria-expanded="false"
+>
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+</button>
+
 <aside class="blog-sidebar collapsed" id="article-sidebar">
-  <div class="flex items-center justify-between gap-2 mb-5 sidebar-head">
-    <a href={home} class="brand-wordmark text-[1.0625rem] tracking-tight no-underline sidebar-hide-collapsed tds-season-hat-host" style="color: var(--color-ink);">
-      <Fragment set:html={seasonHatMarkup()} />
-      Tracht <span class="accent-italic">Ratgeber</span>
-    </a>
-    <button class="sidebar-toggle" id="sidebar-toggle" aria-label={toggleCollapse} aria-expanded="false">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
-    </button>
-  </div>
+  <a href={home} class="sidebar-brand brand-wordmark text-[1.0625rem] tracking-tight no-underline sidebar-hide-collapsed tds-season-hat-host" style="color: var(--color-ink);">
+    <Fragment set:html={seasonHatMarkup()} />
+    Tracht <span class="accent-italic">Ratgeber</span>
+  </a>
 
-  <nav class="flex flex-col gap-1 sidebar-hide-collapsed flex-1 min-h-0 overflow-y-auto" aria-label="Navigation">
-    {nav.map((node) =>
-      node.kind === "link" ? (
-        <a href={node.href} class="snav-item" aria-current={isActiveNav(node.href, path) ? "page" : undefined}>
-          {node.label}
-        </a>
-      ) : (
-        <div class="snav-group">
-          <p class="snav-group-head">{node.label}</p>
+  <nav class="snav sidebar-hide-collapsed" aria-label="Navigation">
+    {links.map((link) => (
+      <a href={link.href} class="snav-item" aria-current={isActiveNav(link.href, path) ? "page" : undefined}>
+        {link.label}
+      </a>
+    ))}
 
-          <p class="snav-sub-head">{labels.categories}</p>
+    {hasDiscover && (
+      <>
+        <div class="snav-section">
+          <p class="snav-section-head">{labels.categories}</p>
           {categories.length === 0 ? (
             <p class="jnav-dd-empty px-3">—</p>
           ) : (
             categories.map((c) => (
               <a
                 href={categoryHref(lang, c.slug)}
-                class="snav-item snav-item--sub"
+                class="snav-item snav-item--count"
                 aria-current={isActiveNav(categoryHref(lang, c.slug), path) ? "page" : undefined}
               >
                 <span>{c.name}</span>
@@ -86,48 +102,39 @@ const contact = propertyContact(lang);
               </a>
             ))
           )}
-
-          {topTags.length > 0 && (
-            <>
-              <p class="snav-sub-head">{labels.tags}</p>
-              <div class="jnav-dd-chips px-3 pb-1">
-                {topTags.map((t) => (
-                  <a
-                    href={tagHref(lang, t.name)}
-                    class:list={["chip-flat", "chip-flat--sm", { on: isActiveNav(tagHref(lang, t.name), path) }]}
-                  >#{t.name}</a>
-                ))}
-              </div>
-            </>
-          )}
-
-          <p class="snav-sub-head">{labels.topics}</p>
-          <a
-            href={topicsHref(lang)}
-            class="snav-item snav-item--sub"
-            aria-current={isActiveNav(topicsHref(lang), path) ? "page" : undefined}
-          >
-            {labels.topics}
-          </a>
         </div>
-      )
+
+        {topTags.length > 0 && (
+          <div class="snav-section">
+            <p class="snav-section-head">{labels.tags}</p>
+            <div class="jnav-dd-chips px-3">
+              {topTags.map((t) => (
+                <a
+                  href={tagHref(lang, t.name)}
+                  class:list={["chip-flat", "chip-flat--sm", { on: isActiveNav(tagHref(lang, t.name), path) }]}
+                >#{t.name}</a>
+              ))}
+            </div>
+          </div>
+        )}
+      </>
     )}
   </nav>
 
-  <div class="tds-lang-toggle mb-2.5 sidebar-hide-collapsed" role="group" aria-label="Sprache / Language">
-    <a href={langHrefs.de} hreflang="de" data-locale-link="de" class={lang === "de" ? "on" : ""} aria-current={lang === "de" ? "true" : undefined}>DE</a>
-    <a href={langHrefs.en} hreflang="en" data-locale-link="en" class={lang === "en" ? "on" : ""} aria-current={lang === "en" ? "true" : undefined}>EN</a>
+  <div class="sidebar-foot sidebar-hide-collapsed">
+    <div class="tds-lang-toggle" role="group" aria-label="Sprache / Language">
+      <a href={langHrefs.de} hreflang="de" data-locale-link="de" class={lang === "de" ? "on" : ""} aria-current={lang === "de" ? "true" : undefined}>DE</a>
+      <a href={langHrefs.en} hreflang="en" data-locale-link="en" class={lang === "en" ? "on" : ""} aria-current={lang === "en" ? "true" : undefined}>EN</a>
+    </div>
+    <a href={contact} class="btn-flat">{cta}</a>
   </div>
 
-  <a href={contact} class="btn-flat sidebar-hide-collapsed">{cta}</a>
-
-  {/* Collapsed CTA: phone icon, same target */}
+  {/* Collapsed CTA: phone icon, same target, at the foot of the rail */}
   <a
     href={contact}
-    class="btn-flat sidebar-show-collapsed self-center"
+    class="btn-flat sidebar-show-collapsed sidebar-rail-cta"
     title={cta}
     aria-label={cta}
-    style="width: 40px; height: 40px; padding: 0; justify-content: center;"
   >
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>

@@ -59,6 +59,10 @@ passes `onePerSlug(posts, lang)`, one entry per article in the page's language.
   the open width while the width animates and is clipped (`overflow: hidden`), never reflowed into the narrowing rail. **Collapsed by
   default**; only `reader_sidenav` = `"open"` (tds-shared prefs; old key `tds-blog-sidenav`) opens it. The pre-paint
   restore sits in `Layout.astro` as the first child of `#page-shift` (a script beside the `<aside>` ran too early).
+  The collapse toggle hangs half over the right edge in both states; it is a fixed sibling **before** the `<aside>`
+  (inside, the clip would cut it) and takes its place from `aria-expanded`. Order: the links (Startseite, Ratgeber,
+  Aktuelle Themen, sibling sites), then one headed section each for Kategorien (count right) and Beliebte Tags, then
+  language and CTA as a separate foot. Collapsed, the rail keeps only the phone CTA at its foot.
 - **Sections and TOC** (`src/lib/sections.ts`; `blockSections.ts` for block posts): article HTML is split at h2 into
   collapsible sections with a scrollspy TOC (only with ≥ 2 sections). The TOC is a fixed rail on the right edge
   (`right: 14px`, z-30); the shell reserves `--toc-w`. Expanded, rows rest small (never dimmed: contrast) and

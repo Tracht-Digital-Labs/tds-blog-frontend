@@ -3,6 +3,7 @@
    the reading column. Restored pre-paint by the Layout head script;
    toggled from the article header or the `f` key. Fully reversible. */
 html.focus-mode .blog-sidebar,
+html.focus-mode .sidebar-toggle,
 html.focus-mode .brand-header,
 html.focus-mode .blog-footer,
 html.focus-mode .toc,
