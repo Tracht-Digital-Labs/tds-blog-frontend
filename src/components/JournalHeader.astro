@@ -26,6 +26,7 @@
  * navigation this control does not implement. `aria-expanded` plus
  * `aria-controls` is the whole pattern.
  */
+import { seasonHatMarkup } from "@tracht-digital-labs/tds-shared/seasons";
 import { AccountMenu } from "@tracht-digital-labs/tds-shared/islands/account-menu";
 import { themeToggleMarkup } from "@tracht-digital-labs/tds-shared/dom";
 import { propertyContact } from "@tracht-digital-labs/tds-shared/nav";
@@ -90,9 +91,10 @@ const currentFor = (node: { key: string; href: string }): "page" | "true" | unde
       <a
         href={home}
         aria-label="Ratgeber von Tracht Digital Solutions"
-        class="tds-sitebar__brand brand-wordmark"
+        class="tds-sitebar__brand brand-wordmark tds-season-hat-host"
       >
         <span class="brand-logo" aria-hidden="true"></span>
+        <Fragment set:html={seasonHatMarkup()} />
         <span class="accent-italic">Ratgeber</span>
       </a>
       <span class="tds-sitebar__divider" aria-hidden="true"></span>

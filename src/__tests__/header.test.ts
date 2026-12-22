@@ -97,7 +97,7 @@ describe("the property bar", () => {
 
   it("is the shared bar, with no local copy of its pieces left behind", () => {
     expect(source).toContain('<div class="tds-shell tds-sitebar">');
-    expect(source).toContain('class="tds-sitebar__brand brand-wordmark"');
+    expect(source).toContain('class="tds-sitebar__brand brand-wordmark tds-season-hat-host"');
     expect(source).not.toMatch(/\bjnav-item\b/);
     expect(css).not.toMatch(/\.jnav-item\b/);
     expect(css).not.toMatch(/\.nav-divider\b/);
@@ -107,7 +107,7 @@ describe("the property bar", () => {
     const islands = source.split('<div class="tds-sitebar__island">');
     expect(islands, "exactly two islands").toHaveLength(3);
     const [, first, second] = islands as [string, string, string];
-    expect(first).toContain('class="tds-sitebar__brand brand-wordmark"');
+    expect(first).toContain('class="tds-sitebar__brand brand-wordmark tds-season-hat-host"');
     expect(first).toContain('<nav class="tds-sitebar__nav"');
     expect(first).not.toContain("tds-sitebar__actions");
     expect(second).toContain('<div class="tds-sitebar__desktop">');

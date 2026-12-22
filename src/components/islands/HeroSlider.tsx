@@ -3,6 +3,7 @@ import type { CardPost } from "../PostCard";
 import { readInterests, recommend } from "../../lib/interestWeights";
 import HeroSlide from "./hero/HeroSlide";
 import { LABELS, type SetId, type SetMeta } from "./hero/labels";
+import { seasonGreetingMarkup, seasonSceneMarkup } from "@tracht-digital-labs/tds-shared/seasons";
 
 /**
  * Journal hero slider — the navy featured block on the blog index, now
@@ -33,6 +34,12 @@ export type SliderPost = CardPost & { tags?: string | null };
 
 // Drag distance (px) past which a release advances to the prev/next set.
 const DRAG_THRESHOLD = 64;
+
+/* The holiday season (tds-shared seasons): particles and a visitor in the
+   sky behind the hero's words, and the greeting over its heading. Both render
+   the same for everyone and show only while html[data-season] is set. */
+const SEASON_SCENE = seasonSceneMarkup({ local: true, sky: true });
+const SEASON_GREETING = { de: seasonGreetingMarkup("de"), en: seasonGreetingMarkup("en") } as const;
 
 function prefersReducedMotion(): boolean {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -194,16 +201,20 @@ export default function HeroSlider({
     : { prev: "Previous set", next: "Next set" };
 
   return (
-    <section className="hero-band" style={{ background: "var(--color-surface-navy)", color: "#fff" }} aria-roledescription={lang === "de" ? "Karussell" : "carousel"} aria-label={lang === "de" ? "Ratgeber" : "Guides"}>
+    <section className="hero-band hero-season" style={{ background: "var(--color-surface-navy)", color: "#fff" }} aria-roledescription={lang === "de" ? "Karussell" : "carousel"} aria-label={lang === "de" ? "Ratgeber" : "Guides"}>
+      <div className="hero-season__scene" dangerouslySetInnerHTML={{ __html: SEASON_SCENE }} />
       <div
         // The navy band stays full-bleed on the <section> above; only its
         // CONTENT is shelled. It used to be `w-full` with its own padding
         // ladder, so the hero ran edge-to-edge while everything below it sat
         // in a 1024px column — on a wide screen the page read as narrow
         // strips inside wide colour blocks.
-        className="tds-shell"
+        className="tds-shell hero-season__content"
         style={{ paddingTop: 40, paddingBottom: 44 }}
       >
+        {/* The season's greeting (tds-shared seasons): shown only while
+            html[data-season] is set; its words are generated content. */}
+        <div className="hero-season__greeting" dangerouslySetInnerHTML={{ __html: SEASON_GREETING[lang] }} />
         <div
           className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3"
           style={{ marginBottom: 26 }}

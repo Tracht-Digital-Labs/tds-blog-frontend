@@ -1,0 +1,44 @@
+/* === Holiday seasons (tds-shared seasons, 2026-12-22) =================
+   Asked for: the landing page's seasonal themes on the blog too. The blog's
+   bands are opaque, so a scene under the page would never show; the
+   particles live in the navy hero instead (a local scene behind its words),
+   with the greeting over its heading. Article pages keep only the hat on
+   the wordmark and the footer's edge, so reading stays calm. */
+.hero-season {
+  position: relative;
+  isolation: isolate;
+  /* On navy the bats fly orange (their default is drawn for a light ground). */
+  --tds-season-bat: #ff9b3d;
+}
+.hero-season__scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-season__content {
+  position: relative;
+  z-index: 1;
+}
+/* Coral on navy: 6.6:1 light, 5:1 on the dark theme's navy. */
+.hero-season__greeting {
+  --tds-season-greeting-size: clamp(1.125rem, 0.9rem + 0.9vw, 1.625rem);
+  --tds-season-greeting-color: var(--color-accent-pink);
+}
+html[data-season] .hero-season__greeting .tds-season-greeting {
+  margin-bottom: 1rem;
+}
+/* The sidebar's wordmark has no logo mark: the hat sits on the T. */
+.blog-sidebar .tds-season-hat {
+  --tds-season-hat-x: -0.55rem;
+  --tds-season-hat-y: -0.8rem;
+  --tds-season-hat-size: 1.25rem;
+}
+@media print {
+  .tds-season-scene,
+  .tds-season-hat,
+  .tds-season-edge,
+  .tds-season-greeting {
+    display: none !important;
+  }
+}
