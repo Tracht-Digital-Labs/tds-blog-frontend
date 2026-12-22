@@ -146,6 +146,9 @@ own date (`seasonBootScript()` inline in `<head>`, not on bare pages; the cache 
   bats fly orange (`--tds-season-bat`). The greeting stands over the hero's heading in coral (6.6:1).
 - **Article pages stay calm:** only the hat on the wordmark (header and sidebar) and the footer's top edge.
 - The magic word (`mountSeasonEggs()`) never collides with the `f` focus shortcut; print hides all of it.
+- **A press in the season** (`mountSeasonPress`, also `.more-cta`, tds-shared ≥ 0.68.16, asked for: themed
+  animations on a press): a click on a button fills it briefly with the season's particles, behind its label and
+  clipped to its shape, so text stays in front. Hat and footer edge lie behind their host's letters.
 - `src/__tests__/seasons.test.ts` pins the wiring.
 
 Regression check on the built bundle:
