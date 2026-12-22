@@ -143,7 +143,7 @@ own date (`seasonBootScript()` inline in `<head>`, not on bare pages; the cache 
 
 - **The particles live in the navy hero** (`HeroSlider`: a local scene with a visitor in the sky, behind
   `.hero-season__content`), because every band is opaque and a scene under the page would never show. On navy the
-  bats fly orange (`--tds-season-bat`). The greeting stands over the hero's heading in coral (6.6:1).
+  bats fly orange (`--tds-season-bat`).
 - **Article pages stay calm:** only the hat on the wordmark (header and sidebar) and the footer's top edge.
 - The magic word (`mountSeasonEggs()`) never collides with the `f` focus shortcut; print hides all of it.
 - **A press in the season** (`mountSeasonPress`, also `.more-cta`, tds-shared ≥ 0.68.16, asked for: themed

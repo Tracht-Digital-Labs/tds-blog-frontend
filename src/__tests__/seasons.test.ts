@@ -33,6 +33,6 @@ describe("holiday seasons (tds-shared seasons)", () => {
   });
 
   it("keeps the season off paper", () => {
-    expect(css).toMatch(/@media print\s*\{[^@]*\.tds-season-scene[^@]*\.tds-season-greeting\s*\{\s*display:\s*none !important/);
+    expect(css).toMatch(/@media print\s*\{[^@]*\.tds-season-scene[^@]*\.tds-season-edge\s*\{\s*display:\s*none !important/);
   });
 });
