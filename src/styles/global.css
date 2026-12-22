@@ -45,6 +45,7 @@
 @import "@tracht-digital-labs/tds-shared/styles/app-shell.css";
 @import "@tracht-digital-labs/tds-shared/styles/app.css";
 @import "@tracht-digital-labs/tds-shared/styles/surfaces/blog.css";
+@import "@tracht-digital-labs/tds-shared/styles/seasons.css";
 
 /* The blog's own rules, in cascade order: a new rule goes into the partial
    it belongs to. */
@@ -67,6 +68,7 @@
 @import "./global/books.css";
 @import "./global/phone.css";
 @import "./global/tap-targets.css";
+@import "./global/seasons.css";
 
 /* Tailwind ignores node_modules by default, and the shared React islands are
    built out of utility classes (`ThemeToggle` is
