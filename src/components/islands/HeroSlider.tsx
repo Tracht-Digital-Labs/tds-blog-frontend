@@ -3,7 +3,7 @@ import type { CardPost } from "../PostCard";
 import { readInterests, recommend } from "../../lib/interestWeights";
 import HeroSlide from "./hero/HeroSlide";
 import { LABELS, type SetId, type SetMeta } from "./hero/labels";
-import { seasonGreetingMarkup, seasonSceneMarkup } from "@tracht-digital-labs/tds-shared/seasons";
+import { seasonSceneMarkup } from "@tracht-digital-labs/tds-shared/seasons";
 
 /**
  * Journal hero slider — the navy featured block on the blog index, now
@@ -36,10 +36,10 @@ export type SliderPost = CardPost & { tags?: string | null };
 const DRAG_THRESHOLD = 64;
 
 /* The holiday season (tds-shared seasons): particles and a visitor in the
-   sky behind the hero's words, and the greeting over its heading. Both render
-   the same for everyone and show only while html[data-season] is set. */
+   sky behind the hero's words. It renders the same for everyone and shows
+   only while html[data-season] is set. No greeting over the heading
+   (2026-12-22, asked for: the wish stands by the logo on the main site). */
 const SEASON_SCENE = seasonSceneMarkup({ local: true, sky: true });
-const SEASON_GREETING = { de: seasonGreetingMarkup("de"), en: seasonGreetingMarkup("en") } as const;
 
 function prefersReducedMotion(): boolean {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -212,9 +212,6 @@ export default function HeroSlider({
         className="tds-shell hero-season__content"
         style={{ paddingTop: 40, paddingBottom: 44 }}
       >
-        {/* The season's greeting (tds-shared seasons): shown only while
-            html[data-season] is set; its words are generated content. */}
-        <div className="hero-season__greeting" dangerouslySetInnerHTML={{ __html: SEASON_GREETING[lang] }} />
         <div
           className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3"
           style={{ marginBottom: 26 }}

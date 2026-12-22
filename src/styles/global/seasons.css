@@ -20,14 +20,6 @@
   position: relative;
   z-index: 1;
 }
-/* Coral on navy: 6.6:1 light, 5:1 on the dark theme's navy. */
-.hero-season__greeting {
-  --tds-season-greeting-size: clamp(1.125rem, 0.9rem + 0.9vw, 1.625rem);
-  --tds-season-greeting-color: var(--color-accent-pink);
-}
-html[data-season] .hero-season__greeting .tds-season-greeting {
-  margin-bottom: 1rem;
-}
 /* The sidebar's wordmark has no logo mark: the hat sits on the T. */
 .blog-sidebar .tds-season-hat {
   --tds-season-hat-x: -0.55rem;
@@ -37,8 +29,7 @@ html[data-season] .hero-season__greeting .tds-season-greeting {
 @media print {
   .tds-season-scene,
   .tds-season-hat,
-  .tds-season-edge,
-  .tds-season-greeting {
+  .tds-season-edge {
     display: none !important;
   }
 }
