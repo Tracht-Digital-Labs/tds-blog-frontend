@@ -51,9 +51,11 @@ interface Props {
   lang: "de" | "en";
   /** One entry per distinct slug, for related + prev/next. */
   posts: ArticlePostRef[];
+  /** From `articleIndexing`: whether this version is indexable and has a stored twin. */
+  indexing: { noindex: boolean; hasTwin: boolean };
 }
 
-const { localized, lang, posts } = Astro.props;
+const { localized, lang, posts, indexing } = Astro.props;
 const { post, bodyHtml, blocks, translated } = localized;
 const labels = LABELS[lang];
 
@@ -171,6 +173,8 @@ const jsonLd = [
     slug: post.slug,
   }}
   jsonLd={jsonLd}
+  noindex={indexing.noindex}
+  altUrl={indexing.hasTwin ? undefined : null}
   sidebar
   focusable
   adsMode={adsMode}

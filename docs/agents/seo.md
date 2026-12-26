@@ -20,8 +20,11 @@ theme-color, and passes an optional `jsonLd`. The default description is `siteCo
 
 ## Hreflang (`altUrl` on `Layout`)
 
-- `undefined` → derive by swapping the `/en/` prefix (correct for posts; every post exists in both languages).
+- `undefined` → derive by swapping the `/en/` prefix (correct for a post stored in both languages).
 - `null` → canonical only.
+- **An article version is indexable only when its row is stored** (`articleIndexing` in `src/lib/articleView.ts`, read by
+  the article routes and the sitemap). Without a row the route may serve the source language, so it is `noindex` and
+  the original carries no alternates.
 - string → explicit URL.
 
 Listing routes (`tag/`, `kategorie/` ↔ `en/category/`, `autor/`, `page/`) don't mirror by prefix. They get alternates
@@ -38,7 +41,7 @@ carries exactly those articles.
 - `/sitemap-index.xml` names `sitemap-{pages,posts,categories,tags,authors}.xml` (`src/lib/sitemapSections.ts`), each
   with its newest date; posts carry `image:image` (cover or OG card). `/sitemap-0.xml` still lists everything.
   `cache.ts` rebuilds all via `SITEMAP_PATHS`. Panel exclusions apply (`sitemapExclusions.ts`).
-- Only article slugs get alternates.
+- Only article slugs get alternates, and only when both languages are stored.
 - **`lastmod` is per URL** from the newest post it shows (`newestDate`, `publishedAt`). A post's own URL uses
   `modifiedDate` — the later of `publishedAt` and the list's `updatedAt` (sent since tds-ext-blog-cms 0.3.x).
 

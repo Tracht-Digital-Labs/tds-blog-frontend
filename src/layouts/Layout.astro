@@ -47,8 +47,8 @@ interface Props {
   /**
    * Alternate-language URL for the hreflang links.
    * - `undefined` (default): auto-derive by swapping the `/en/` prefix —
-   *   correct for posts (every post exists in both languages via the
-   *   DeepL build fallback) and for pages whose twins mirror by name.
+   *   correct for posts stored in both languages (`articleIndexing`) and
+   *   for pages whose twins mirror by name.
    * - `null`: suppress the hreflang alternates + x-default entirely
    *   (canonical only). Required for listing routes whose twin does NOT
    *   mirror by prefix: /kategorie vs /en/category, per-language tag

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { BlogBlock } from "@tracht-digital-labs/tds-shared";
 import {
   articleCitations,
+  articleIndexing,
   articlePlainText,
   chronologicalNeighbours,
   interestTopics,
@@ -29,6 +30,27 @@ describe("onePerSlug", () => {
     ];
     expect(onePerSlug(rows, "de").map((r) => r.title)).toEqual(["A de", "B en"]);
     expect(onePerSlug(rows, "en").map((r) => r.title)).toEqual(["A en", "B en"]);
+  });
+});
+
+describe("articleIndexing", () => {
+  const rows = [
+    { slug: "both", lang: "de" },
+    { slug: "both", lang: "en" },
+    { slug: "german-only", lang: "de" },
+  ];
+
+  it("pairs the two versions only when both are stored", () => {
+    expect(articleIndexing(rows, "both", "en")).toEqual({ noindex: false, hasTwin: true });
+    expect(articleIndexing(rows, "german-only", "de")).toEqual({ noindex: false, hasTwin: false });
+  });
+
+  it("keeps an untranslated version out of the index", () => {
+    expect(articleIndexing(rows, "german-only", "en")).toEqual({ noindex: true, hasTwin: false });
+  });
+
+  it("does not deindex an article the list failed to return", () => {
+    expect(articleIndexing([], "both", "de").noindex).toBe(false);
   });
 });
 

@@ -113,6 +113,29 @@ describe("sitemapUrls", () => {
     expect(paths).toContain("/en/digitalisierung-faengt-klein-an");
   });
 
+  it("gives alternates to an article only when both languages are stored", async () => {
+    vi.resetModules();
+    const row = (slug: string, lang: string) => ({ slug, lang, title: slug, excerpt: "", category: "", tags: "", publishedAt: "2026-12-01" });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = new URL(String(input));
+        if (url.pathname.includes("sitemap-exclusions")) return new Response(JSON.stringify({ paths: [] }));
+        const lang = url.searchParams.get("lang");
+        const posts = [row("both", "de"), row("both", "en"), row("german-only", "de")].filter((p) => p.lang === lang);
+        return new Response(JSON.stringify({ posts, nextCursor: null }));
+      }),
+    );
+    const { sitemapUrls } = await import("./sitemap");
+    const urls = await sitemapUrls();
+    const alternateOf = (path: string) => urls.find((u) => u.path === path)?.alternate;
+
+    expect(alternateOf("/both")).toEqual({ de: "/both", en: "/en/both" });
+    expect(urls.map((u) => u.path)).toContain("/german-only");
+    expect(alternateOf("/german-only")).toBeUndefined();
+    expect(urls.map((u) => u.path)).not.toContain("/en/german-only");
+  });
+
   it("lists the guest-post page under its own path in each tree", async () => {
     const paths = await pathsWith([]);
     expect(paths).toContain("/gastbeitrag");

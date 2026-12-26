@@ -36,6 +36,26 @@ export function onePerSlug<T extends { slug: string; lang: string }>(posts: T[],
   return [...bySlug.values()];
 }
 
+/**
+ * Which language versions of an article search engines may see.
+ *
+ * Only a stored row counts. Without one the route still answers, but
+ * `resolveLocalizedPost` may serve the source language there, so that URL is
+ * `noindex` and the original names no alternate. The sitemap reads the same rule.
+ * A slug missing from `posts` altogether (the list failed) stays indexable.
+ */
+export function articleIndexing(
+  posts: ReadonlyArray<{ slug: string; lang: string }>,
+  slug: string,
+  lang: Lang,
+): { noindex: boolean; hasTwin: boolean } {
+  const stored = new Set(posts.filter((p) => p.slug === slug).map((p) => p.lang));
+  return {
+    noindex: stored.size > 0 && !stored.has(lang),
+    hasTwin: stored.has("de") && stored.has("en"),
+  };
+}
+
 /** The readable text of the body, for the word count and the graph's `articleBody`. */
 export function articlePlainText({ blocks, bodyHtml }: ArticleBody): string {
   if (blocks == null) return stripProductShortcodes(bodyHtml).replace(/<[^>]+>/g, " ");

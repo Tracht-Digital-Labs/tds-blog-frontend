@@ -13,13 +13,14 @@
  *
  * The two language trees do not mirror: `/kategorie/…` vs `/en/category/…`,
  * `/autor/…` vs `/en/author/…`, and per-language tag sets and page counts.
- * Article slugs DO mirror (`/x` ↔ `/en/x`), so those get alternates and
- * nothing else does. Post-level hreflang also lives in the Layout `<head>`;
+ * Article slugs DO mirror (`/x` ↔ `/en/x`), so an article stored in both
+ * languages gets alternates and nothing else does. Post-level hreflang also lives in the Layout `<head>`;
  * Search Console only treats a set as valid when the head and the sitemap
  * agree, which is why both are emitted from the same list here.
  */
 
-import { corpus, type Lang } from "./routes";
+import { articleIndexing } from "./articleView";
+import { corpus, type Lang, type PostSummary } from "./routes";
 import { PAGE_SIZE } from "./pagination";
 import { categorySlug } from "./taxonomy";
 import { isIndexedTag } from "./tagIndexing";
@@ -89,11 +90,11 @@ export function absolute(path: string): string {
   return new URL(path, siteConfig.url).href;
 }
 
-/** Every indexable URL of one language tree. */
-async function urlsFor(lang: Lang): Promise<SitemapUrl[]> {
+/** Every indexable URL of one language tree. `allPosts` holds both languages. */
+function urlsFor(lang: Lang, allPosts: readonly PostSummary[]): SitemapUrl[] {
   const p = PREFIX[lang];
   const s = SEGMENTS[lang];
-  const posts = await corpus(lang);
+  const posts = allPosts.filter((post) => post.lang === lang);
 
   // Newest first, so an archive page's slice and every "newest post" below are
   // taken from the same order the pages themselves render in.
@@ -146,9 +147,11 @@ async function urlsFor(lang: Lang): Promise<SitemapUrl[]> {
         loc: post.coverHint?.startsWith("http") ? post.coverHint : `/og/${lang}/${post.slug}.png`,
         title: post.title,
       },
-      // Slugs are shared across both trees — a post authored in one language
-      // is machine-translated into the other, so both URLs always exist.
-      alternate: { de: `/${post.slug}`, en: `/en/${post.slug}` },
+      // Slugs are shared across both trees, but only a stored translation is
+      // indexable (`articleIndexing`).
+      alternate: articleIndexing(allPosts, post.slug, lang).hasTwin
+        ? { de: `/${post.slug}`, en: `/en/${post.slug}` }
+        : undefined,
       lastmod: modifiedDate(post),
     });
 
@@ -205,12 +208,9 @@ async function urlsFor(lang: Lang): Promise<SitemapUrl[]> {
  * operator page and listing it would invite a crawler to it.
  */
 export async function sitemapUrls(): Promise<SitemapUrl[]> {
-  const [de, en, patterns] = await Promise.all([
-    urlsFor("de"),
-    urlsFor("en"),
-    exclusionPatterns(),
-  ]);
-  const urls = [...de, ...en];
+  const [de, en, patterns] = await Promise.all([corpus("de"), corpus("en"), exclusionPatterns()]);
+  const allPosts = [...de, ...en];
+  const urls = [...urlsFor("de", allPosts), ...urlsFor("en", allPosts)];
   if (patterns.length === 0) return urls;
 
   // Matched against the whole language group, never the single URL — and via
