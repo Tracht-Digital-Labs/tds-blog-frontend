@@ -175,6 +175,7 @@ const jsonLd = [
   jsonLd={jsonLd}
   noindex={indexing.noindex}
   altUrl={indexing.hasTwin ? undefined : null}
+  switchPath={indexing.noindex ? `${lang === "en" ? "" : "/en"}/${post.slug}` : undefined}
   sidebar
   focusable
   adsMode={adsMode}

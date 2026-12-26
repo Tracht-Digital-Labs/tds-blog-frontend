@@ -163,3 +163,13 @@ export async function archiveAlternate(lang: Lang, page: number): Promise<string
   const found = await archivePage(other, String(page));
   return found ? `${PREFIX[other]}/page/${page}` : null;
 }
+
+/**
+ * Where the language switch on a page leads: its hreflang twin, else the
+ * `switchPath` the page names, else the other language's home. An untranslated
+ * article has no hreflang twin, but its original is still the right target.
+ */
+export function languageSwitchPath(lang: "de" | "en", altUrl: string | null, switchPath?: string): string {
+  if (altUrl) return new URL(altUrl).pathname;
+  return switchPath ?? (lang === "de" ? "/en/" : "/");
+}

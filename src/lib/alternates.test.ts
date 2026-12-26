@@ -23,6 +23,7 @@ const {
   categoryAlternate,
   otherLang,
   tagAlternate,
+  languageSwitchPath,
 } = await import("./alternates");
 
 const post = { slug: "x" } as never;
@@ -196,5 +197,17 @@ describe("archiveAlternate", () => {
     await expect(archiveAlternate("de", 0)).resolves.toBeNull();
     await expect(archiveAlternate("de", 2.5)).resolves.toBeNull();
     expect(routes.archivePage).not.toHaveBeenCalled();
+  });
+});
+
+describe("languageSwitchPath", () => {
+  it("leads from an untranslated article to its original, not to the home page", () => {
+    expect(languageSwitchPath("en", null, "/mein-artikel")).toBe("/mein-artikel");
+  });
+
+  it("prefers the hreflang twin and falls back to the other home", () => {
+    expect(languageSwitchPath("de", "https://blog.tracht-digital.de/en/a")).toBe("/en/a");
+    expect(languageSwitchPath("de", null)).toBe("/en/");
+    expect(languageSwitchPath("en", null)).toBe("/");
   });
 });

@@ -34,6 +34,7 @@ import {
 } from "@tracht-digital-labs/tds-shared/astro";
 import { seasonBootScript } from "@tracht-digital-labs/tds-shared/seasons";
 import { siteConfig } from "~/lib/seo";
+import { languageSwitchPath } from "~/lib/alternates";
 import { isExcluded } from "~/lib/sitemapExclusions";
 import { cookieBannerEnabled, adsConfig } from "~/lib/content-api";
 import { LEGAL_LINKS } from "@tracht-digital-labs/tds-shared/nav";
@@ -56,6 +57,8 @@ interface Props {
    * - string: use it as the alternate URL.
    */
   altUrl?: string | null;
+  /** Language switch target for a page without an hreflang twin (`languageSwitchPath`). */
+  switchPath?: string;
   /** Absolute URL or site-relative path. Used for og:image + twitter:image. */
   ogImage?: string;
   /** Article meta (only for /[slug] pages). */
@@ -95,6 +98,7 @@ const {
   lang = "de",
   canonical,
   altUrl: altUrlProp,
+  switchPath,
   ogImage,
   article,
   jsonLd,
@@ -145,9 +149,8 @@ const altUrl =
     ? null
     : (altUrlProp ?? new URL(autoAltPath, site).toString());
 const altLang = lang === "de" ? "en" : "de";
-// For the phone's language switch: the twin when there is one, else the other
-// language's home. Unlike `altUrl` this exists for every page.
-const appAltHref = altUrl ? new URL(altUrl).pathname : lang === "de" ? "/en/" : "/";
+// The language switch's target. Unlike `altUrl` this exists for every page.
+const appAltHref = languageSwitchPath(lang, altUrl, switchPath);
 // Every language switch on the page (header, article sidebar, phone sheet)
 // takes these: this page in its language, its twin in the other.
 const langHrefs = lang === "de" ? { de: pathname, en: appAltHref } : { de: appAltHref, en: pathname };
