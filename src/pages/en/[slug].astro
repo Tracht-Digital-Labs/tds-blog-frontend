@@ -1,6 +1,6 @@
 ---
 import Article from "~/components/Article.astro";
-import { onePerSlug } from "~/lib/articleView";
+import { articleIndexing, onePerSlug } from "~/lib/articleView";
 import { listAllPosts } from "~/lib/content-api";
 import { resolveLocalizedPost } from "~/lib/localizedPost";
 
@@ -17,7 +17,9 @@ if (!localized) {
 }
 
 // The corpus only once the post is known to exist, so a 404 reads nothing.
-const posts = onePerSlug(await listAllPosts(), "en");
+const allPosts = await listAllPosts();
+const posts = onePerSlug(allPosts, "en");
+const indexing = articleIndexing(allPosts, slug as string, "en");
 ---
 
-<Article localized={localized} lang="en" posts={posts} />
+<Article localized={localized} lang="en" posts={posts} indexing={indexing} />
