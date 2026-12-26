@@ -55,6 +55,11 @@ describe("llms.txt", () => {
     expect(llms).toContain(`${siteConfig.url}/en/english-only`);
   });
 
+  it("names the guest-post page in both languages", () => {
+    expect(llms).toContain(`${siteConfig.url}/gastbeitrag`);
+    expect(llms).toContain(`${siteConfig.url}/en/guest-post`);
+  });
+
   it("lists the newest first", () => {
     expect(llms.indexOf("Der erste Artikel")).toBeLessThan(llms.indexOf("Der zweite Artikel"));
   });

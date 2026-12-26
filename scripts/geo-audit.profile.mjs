@@ -139,6 +139,9 @@ export default {
     if (/^\/(en\/)?rss$/.test(path)) {
       return { kind: "feed-info", requiredTypes: ["WebSite", "BreadcrumbList"], minWords: 150 };
     }
+    if (path === "/gastbeitrag" || path === "/en/guest-post") {
+      return { kind: "guest-post", requiredTypes: ["WebSite", "BreadcrumbList"], minWords: 150 };
+    }
     if (/^\/(en\/)?[^/]+$/.test(path)) {
       // An article. `requireDate` is the point of this whole profile: the
       // graph has always carried `dateModified` while the page showed only a

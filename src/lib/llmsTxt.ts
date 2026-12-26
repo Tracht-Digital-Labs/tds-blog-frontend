@@ -1,6 +1,7 @@
 import { siteConfig } from "./seo";
 import { categoryHref } from "./nav";
 import { categorySlug } from "./taxonomy";
+import { GUEST_POST_PATH } from "./guestPost";
 import type { Lang } from "./routes";
 
 /**
@@ -80,6 +81,7 @@ export function renderLlmsTxt(input: LlmsInput): string {
   out("- Sprachen: Deutsch (Standard), Englisch");
   out(`- Deutsch: ${absolute("/")}`);
   out(`- English: ${absolute("/en/")}`);
+  out(`- Gastbeitrag schreiben: ${absolute(GUEST_POST_PATH.de)} · EN ${absolute(GUEST_POST_PATH.en)}`);
   out();
 
   // ── the categories, with the article count that makes them worth opening ─

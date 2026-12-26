@@ -71,7 +71,11 @@ export const siteConfig = {
     linkedin: "https://www.linkedin.com/in/julian-tracht/",
     xing: "https://www.xing.com/profile/Julian_Tracht073797",
     github: "https://github.com/Tracht-Digital-Labs",
+    freelancermap: "https://www.freelancermap.de/profil/fullstack-entwickler-und-projektmanager",
+    google: "https://www.google.com/search?kgmid=/g/11lzbmp0c2",
   } as {
+    freelancermap?: string;
+    google?: string;
     linkedin?: string;
     github?: string;
     xing?: string;
