@@ -116,7 +116,7 @@ Two branches (the old `build` branch is gone):
 
 - **`dev`** — every push to `main` auto-builds `dist/` (Staging/Demo config) to
   the orphan `dev` branch. Not deployed.
-- **`release`** — the manual *Actions → Release → Run workflow* button builds the
+- **`release`** — every push to `main` (or *Actions → Release → Run workflow*) builds the
   production `dist/` to the `release` branch and POST-pings the deploy webhook so
   the host pulls `release` and goes live.
 
@@ -133,7 +133,7 @@ git worktree add ../tds-blog-release origin/release   # holds the built dist/
 When `tds-admin` publishes a post, `tds-content-api` fires a
 `workflow_dispatch` against this repo's `dev.yml` so the new post + its OG image
 land on the `dev` branch automatically (production picks it up on the next
-manual Release). Implementation lives in
+Release). Implementation lives in
 [`tds-content-api#3`](https://github.com/Tracht-Digital-Labs/tds-content-api/issues/3).
 Until then, push a trivial commit to this repo's main, or hit "Run
 workflow" in the Actions tab.
