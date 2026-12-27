@@ -6,7 +6,7 @@ Not through a repository build. An article renders on demand and the result is s
 `public/.htaccess` serves directly. A cache hit is as fast as a static build because it is the same thing: a file
 on disk, served by Apache, with Node asleep. Saving in the panel rebuilds exactly the pages that article dates: its
 page, its print view, the index, the archive, its category, each tag, its author page, the feed, the "Für dich"
-index and the sitemaps. A manual release still ships **code and design**.
+index and the sitemaps. A release (every push to `main`) ships **code and design**.
 
 A post saved with a later publication date is **scheduled**: the content API hides it until then. Because no
 cron runs on the API host, `.github/workflows/scheduled-posts.yml` calls `POST /blog-cms/scheduled` every 15

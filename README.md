@@ -90,8 +90,8 @@ Two-track branch model (the old `build` branch is gone):
   `main`** and force-pushes it to the orphan **`dev`** branch. **Not deployed** —
   the continuously-built developer version + the push-to-main build gate.
 - **`release`** — [`release.yml`](.github/workflows/release.yml) builds with the
-  real production config and force-pushes to the **`release`** branch **only on
-  the manual Actions button** (*Actions → Release → Run workflow*), then POST-pings
+  real production config and force-pushes to the **`release`** branch on
+  **every push to `main`** (or *Actions → Release → Run workflow*), then POST-pings
   the deploy webhook so the host pulls `release` and goes live.
 
 **Required secret:** `DEPLOY_WEBHOOK_URL` (the host's deploy-hook URL; token is
