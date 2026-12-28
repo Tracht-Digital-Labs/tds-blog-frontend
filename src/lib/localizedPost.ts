@@ -71,7 +71,7 @@ export async function resolveLocalizedPost(
     const blocks = isBlocks(native);
     return {
       post: native,
-      bodyHtml: blocks ? "" : await renderMarkdown(native.body),
+      bodyHtml: blocks ? "" : await renderMarkdown(native.body, lang),
       blocks: blocks ? parseBlocks(native.body) : null,
       translated: machine,
       sourceLang: machine ? (lang === "de" ? "en" : "de") : null,
@@ -109,7 +109,7 @@ export async function resolveLocalizedPost(
     };
   }
 
-  const srcHtml = await renderMarkdown(src.body);
+  const srcHtml = await renderMarkdown(src.body, other);
   const [title, excerpt, bodyHtml] = await Promise.all([
     translateText(src.title, lang, other),
     translateText(src.excerpt, lang, other),
