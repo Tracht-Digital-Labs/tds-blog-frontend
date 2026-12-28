@@ -1,4 +1,5 @@
 import { PostCover } from "@tracht-digital-labs/tds-shared/components";
+import AiImageLabel from "../../AiImageLabel";
 import { AuthorChip } from "../../PostCard";
 import { bookClass, bookLabel } from "../../../lib/book";
 import { fallbackAuthorName, formatPostDate } from "../../../lib/postMeta";
@@ -114,6 +115,7 @@ export default function HeroSlide({
           style={{ overflow: "hidden", position: "relative", display: "block" }}
         >
           <PostCover slug={lead.slug} coverHint={lead.coverHint} image={{...imageHints(lead.coverHint, lang, "(min-width: 48rem) 50vw, 100vw"), loading: "eager", fetchPriority: "high"}} title={lead.title} style={{ position: "absolute", inset: 0 }} />
+          <AiImageLabel src={lead.coverHint} lang={lang} />
         </a>
         {secondary.length > 0 && (
           <ul className="list-none p-0 m-0" style={{ display: "grid", gap: 8 }}>

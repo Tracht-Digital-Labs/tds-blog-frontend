@@ -8,6 +8,7 @@
  * with the browser's own dialog. `noindex` — this is a utility view, not a
  * public URL to be crawled.
  */
+import AiImageLabel from "~/components/AiImageLabel.tsx";
 import Layout from "~/layouts/Layout.astro";
 import PrintControls from "~/components/islands/PrintControls.tsx";
 import { siteConfig } from "~/lib/seo";
@@ -63,7 +64,12 @@ const t =
         hydrates (mirrors PrintControls DEFAULTS). */}
     <div class="print-stage">
     <article id="print-root" class="print-doc hide-cover size-a4 fs-m">
-      {explicitCover && <img class="pm-cover" src={explicitCover} alt="" />}
+      {explicitCover && (
+        <div class="pm-cover relative">
+          <img src={explicitCover} alt="" />
+          <AiImageLabel src={explicitCover} lang={lang} />
+        </div>
+      )}
 
       <p class="pm-category print-eyebrow">{post.category}</p>
       <h1 class="print-title">{post.title}</h1>

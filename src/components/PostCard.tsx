@@ -1,6 +1,7 @@
 import { imageHints } from "../lib/imageCatalog";
 import { PostCover } from "@tracht-digital-labs/tds-shared/components";
 import { bookClass, bookLabel } from "../lib/book";
+import AiImageLabel from "./AiImageLabel";
 import { authorInitials, fallbackAuthorName, formatPostDate, portraitAlt } from "../lib/postMeta";
 
 /**
@@ -127,6 +128,7 @@ export default function PostCard({
           title={post.title}
           style={{ position: "absolute", inset: 0, height: "100%" }}
         />
+        <AiImageLabel src={post.coverHint} lang={lang} />
       </div>
       <div className="post-card__body">
         <div className="post-card__meta">

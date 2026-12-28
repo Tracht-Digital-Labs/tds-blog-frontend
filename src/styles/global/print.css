@@ -422,7 +422,8 @@ html:has(#print-root) { font-size: 100%; }
   color: #a1a1aa;
 }
 .print-url { font-size: 0.75rem; color: #71717a; word-break: break-all; margin: 0 0 1.5rem; }
-.pm-cover { display: block; width: 100%; height: auto; margin: 0 0 1.5rem; filter: grayscale(1); }
+.pm-cover > img { display: block; width: 100%; height: auto; }
+.pm-cover { margin: 0 0 1.5rem; filter: grayscale(1); }
 
 /* Meta visibility toggles, driven by the island via #print-root classes. */
 #print-root.hide-cover .pm-cover,

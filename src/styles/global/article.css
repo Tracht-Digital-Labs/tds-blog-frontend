@@ -189,14 +189,14 @@ a.topic-card:focus-visible {
 .article-zoom > :not(.tds-prose, .article-sec, .article-cover, .article-header),
 .article-zoom .article-sec h2,
 .article-zoom .sec-body-inner > :not(.tds-prose),
-.article-zoom .tds-prose > :not(figure, p:has(> img:only-child), p:has(> a:only-child > img:only-child)) {
+.article-zoom .tds-prose > :not(figure, p:has(> img:only-child), p:has(> .ai-image:only-child), p:has(> a:only-child > img:only-child)) {
   max-width: var(--read-w);
   margin-inline: auto;
 }
 .article-header .lead {
   max-width: var(--tds-shell-prose);
 }
-.article-zoom .tds-prose > :is(figure, p:has(> img:only-child), p:has(> a:only-child > img:only-child)) img {
+.article-zoom .tds-prose > :is(figure, p:has(> img:only-child), p:has(> .ai-image:only-child), p:has(> a:only-child > img:only-child)) img {
   width: 100%;
   height: auto;
 }
