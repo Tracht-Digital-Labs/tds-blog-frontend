@@ -124,8 +124,13 @@ Wrappers over `src/components/PrintDoc.astro`, rendered `bare` + `noindex`, excl
   on article pages from category and tags; 180 days, SameSite=Lax, ≤ 12 topics). **Written only with the "Komfort"
   (`functional`) consent**; without it, or on withdrawal, the cookie is deleted and the strip stays generic. Fetches `interests-index.json`, scores by
   overlap and recency, renders the top 3 with a transparency note and a reset. Renders nothing without a profile.
-- **Newsletter** (`islands/NewsletterSignup.tsx`): posts a message to the contact endpoint (no newsletter backend);
-  shows tds-shared's `<Spinner size="sm" />` while sending.
+- **Newsletter** (`islands/NewsletterSignup.tsx`, requests in `lib/newsletter.ts`): `POST /newsletter/subscribe`
+  (tds-ext-blog-cms). The API sends a confirmation mail and answers the same for known and new addresses, so the success
+  text asks for the confirmation and never claims a subscription.
+- **`/newsletter`, `/en/newsletter`** (`NewsletterPage.astro`, `islands/NewsletterAction.tsx`): the target of the mail
+  links, `noindex` and not in the sitemap. Action and token sit in the **fragment** (`#confirm=…`, `#unsubscribe=…`), so
+  the page is cacheable and no token reaches a log. It acts **only on a click**: mail scanners open links. The paths are
+  repeated in the API's `NewsletterMail::PAGE`; change both.
 - **Chrome:** `JournalHeader.astro` / `JournalFooter.astro`; nav items from `src/lib/nav.ts` (Journal, Aktuelles, RSS;
   "Kundenportal" only in the footer). Active state is a flat accent underline.
 - **RSS:** `/rss.xml` (DE) and `/en/rss.xml`; `/rss` explains feeds.

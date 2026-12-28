@@ -2,7 +2,7 @@
  * The guest-post application (2026-12-11): copy, rules and the request it sends.
  *
  * There is no application backend. The form posts to the contact inbox
- * (`POST /contact`, tds-ext-contact-tickets-pkg) like the newsletter signup,
+ * (`POST /contact`, tds-ext-contact-tickets-pkg),
  * so an application lands in the panel under "Kontaktanfragen" with the
  * subject "Gastbeitrag: <topic>" and reaches Julian by mail. The payload is
  * checked against tds-shared's `ContactSchema` before it leaves the browser,

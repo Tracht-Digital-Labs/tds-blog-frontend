@@ -188,7 +188,7 @@ src/
 │   └── islands/
 │       ├── BlogIndex.tsx           # hero + category sidebar + grid + live search
 │       ├── ForYou.tsx              # interest-based recommendations
-│       └── NewsletterSignup.tsx    # newsletter block → tds-contact-api
+│       └── NewsletterSignup.tsx    # newsletter signup → POST /newsletter/subscribe
 ├── layouts/Layout.astro            # canonical, hreflang, OG (auto-resolves to /og/...), Twitter Card, JSON-LD pass-through, sidebar chrome prop
 ├── lib/
 │   ├── content-api.ts              # build-time fetch client (cursor-paginated)
@@ -241,7 +241,7 @@ to `scripts/og-smoke-*.png` for quick regression checks.
 | Issue | Status |
 |---|---|
 | Rebuild-on-publish dispatch | pending — `tds-content-api#3`; until then rebuilds run on push to `main` only |
-| Newsletter backend | none — the signup posts a contact message via tds-contact-api (Julian gets a notification mail), no actual mailing list yet |
+| Newsletter backend | `tds-ext-blog-cms-pkg`: signup with confirmation mail, `/newsletter` and `/en/newsletter` to confirm and unsubscribe; subscribers and issues in the panel under *Newsletter* |
 
 ---
 

@@ -2,24 +2,15 @@ import { useState, type CSSProperties, type SubmitEvent } from "react";
 import { flushSync } from "react-dom";
 import { transitionUpdate } from "@tracht-digital-labs/tds-shared/motion";
 import { Spinner } from "@tracht-digital-labs/tds-shared/components";
-import { runtimeSetting } from "@tracht-digital-labs/tds-shared/api";
+import { LEGAL_LINKS } from "@tracht-digital-labs/tds-shared/nav";
+import { newsletterRequest } from "~/lib/newsletter";
 
 /**
  * Newsletter block from the design-system blog kit: inverse ink panel,
- * single e-mail field, flat white submit. There is no dedicated
- * newsletter backend, so the signup posts a well-formed message to
- * tds-contact-api (same endpoint + schema as the marketing contact
- * form) — Julian gets a signup notification by mail.
+ * single e-mail field, flat white submit. A signup only counts once the
+ * link in the confirmation mail is used (`/newsletter`), which is what the
+ * success text has to say.
  */
-
-/**
- * Fallback endpoint, baked in by Vite at build time. A host configured with
- * `/install/` overrides it through `tds-runtime.json` — see the
- * matching note in the landingpage's ContactForm.
- */
-const CONTACT_API_URL =
-  (import.meta.env.PUBLIC_CONTACT_API_URL as string | undefined) ??
-  "https://api.tracht-digital.de/contact";
 
 const COPY = {
   de: {
@@ -28,11 +19,13 @@ const COPY = {
     body: "Neue Artikel, Praxisbeispiele und Werkzeuge für den Mittelstand, direkt in Ihr Postfach. Kein Spam, jederzeit abbestellbar.",
     placeholder: "Ihre E-Mail-Adresse",
     cta: "Anmelden",
-    done: "Vielen Dank, wir haben Ihre Anmeldung erhalten und melden uns in Kürze.",
+    done: "Fast geschafft: Bitte öffnen Sie die E-Mail, die wir Ihnen geschickt haben, und bestätigen Sie Ihre Anmeldung. Falls Sie schon angemeldet sind, kommt keine weitere E-Mail.",
+    tooMany: "Das waren zu viele Anmeldungen in kurzer Zeit. Bitte versuchen Sie es in zehn Minuten noch einmal.",
+    invalid: "Bitte prüfen Sie Ihre E-Mail-Adresse.",
     error: "Das hat leider nicht geklappt. Bitte versuchen Sie es später noch einmal.",
     legal:
-      "Mit dem Absenden stimmen Sie zu, dass wir Sie per E-Mail kontaktieren. Abmeldung jederzeit möglich.",
-    message: "Newsletter-Anmeldung über den Ratgeber (blog.tracht-digital.de).",
+      "Mit dem Absenden stimmen Sie zu, dass wir Ihnen den Newsletter per E-Mail schicken. Jede Ausgabe enthält einen Link zum Abbestellen.",
+    privacy: "Datenschutzerklärung",
   },
   en: {
     eyebrow: "Newsletter",
@@ -40,41 +33,32 @@ const COPY = {
     body: "New articles, case studies and tools for SMEs, straight to your inbox. No spam, unsubscribe anytime.",
     placeholder: "Your email address",
     cta: "Subscribe",
-    done: "Thank you, we received your signup and will be in touch shortly.",
+    done: "Almost done: please open the email we sent you and confirm your signup. If you are already subscribed, no further email arrives.",
+    tooMany: "Too many signups in a short time. Please try again in ten minutes.",
+    invalid: "Please check your email address.",
     error: "That didn't work. Please try again later.",
-    legal: "By submitting you agree that we may contact you by email. Unsubscribe anytime.",
-    message: "Newsletter signup via the Ratgeber (blog.tracht-digital.de).",
+    legal: "By submitting you agree that we send you the newsletter by email. Every issue contains a link to unsubscribe.",
+    privacy: "Privacy policy",
   },
 } as const;
 
 export default function NewsletterSignup({ lang }: { lang: "de" | "en" }) {
   const t = COPY[lang];
   const [email, setEmail] = useState("");
-  const [state, setState] = useState<"idle" | "submitting" | "done" | "error">("idle");
+  /** Honeypot. A person never sees it, so anything in it is a bot. */
+  const [trap, setTrap] = useState("");
+  const [state, setState] = useState<"idle" | "submitting" | "done" | "error" | "tooMany" | "invalid">("idle");
+  const failed = state === "error" || state === "tooMany" || state === "invalid";
 
   const submit = async (e: SubmitEvent) => {
     e.preventDefault();
     if (!email.trim() || state === "submitting") return;
     setState("submitting");
-    try {
-      const endpoint = await runtimeSetting("contactUrl", CONTACT_API_URL);
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: "Newsletter Ratgeber",
-          email: email.trim(),
-          message: t.message,
-          consent: true,
-        }),
-      });
-      // The confirmation cross-fades over the form (native View Transition on
-      // the named box below) instead of replacing it in one frame.
-      if (res.ok) transitionUpdate(() => flushSync(() => setState("done")));
-      else setState("error");
-    } catch {
-      setState("error");
-    }
+    const res = await newsletterRequest("subscribe", { email: email.trim(), lang, website: trap });
+    // The confirmation cross-fades over the form (native View Transition on
+    // the named box below) instead of replacing it in one frame.
+    if (res?.ok) transitionUpdate(() => flushSync(() => setState("done")));
+    else setState(res?.status === 429 ? "tooMany" : res?.status === 422 ? "invalid" : "error");
   };
 
   return (
@@ -131,9 +115,10 @@ export default function NewsletterSignup({ lang }: { lang: "de" | "en" }) {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={t.placeholder}
                 aria-label={t.placeholder}
-                aria-invalid={state === "error" || undefined}
+                aria-invalid={state === "invalid" || undefined}
                 aria-describedby="newsletter-note"
               />
+              <input className="newsletter-trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={trap} onChange={(e) => setTrap(e.target.value)} />
               <button
                 type="submit"
                 className="btn-flat"
@@ -157,15 +142,16 @@ export default function NewsletterSignup({ lang }: { lang: "de" | "en" }) {
               distinguishable from the old value on the panel. */}
           <p
             id="newsletter-note"
-            role={state === "error" ? "alert" : undefined}
+            className="newsletter-legal"
+            role={failed ? "alert" : undefined}
             style={{
               fontSize: 12,
               lineHeight: 1.5,
-              color: state === "error" ? "var(--color-accent-pink)" : "rgba(255,255,255,.55)",
+              color: failed ? "var(--color-accent-pink)" : "rgba(255,255,255,.55)",
               margin: "14px 0 0",
             }}
           >
-            {state === "error" ? t.error : t.legal}
+            {failed ? t[state] : <>{t.legal} <a href={LEGAL_LINKS.privacy}>{t.privacy}</a></>}
           </p>
         </div>
       </div>
