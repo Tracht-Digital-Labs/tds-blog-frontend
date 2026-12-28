@@ -29,6 +29,17 @@ describe("images in the text", () => {
     );
   });
 
+  it.each([
+    ["de", "KI-Bild"],
+    ["en", "AI image"],
+  ] as const)("say on the picture that it was made with AI (%s)", async (lang, label) => {
+    const url = "https://api.test/content/blog-media/abc?size=1200x800";
+    const html = await renderMarkdown(`![Halle](${url}&ai=1)`, lang);
+    expect(html).toMatch(new RegExp(`<span class="ai-image"><img [^>]+><span class="ai-image__label">${label}</span></span>`));
+    expect(html).toContain('width="1200" height="800"');
+    expect(await renderMarkdown(`![Halle](${url})`, lang)).not.toContain("ai-image");
+  });
+
   it("keep a description inside its attribute", async () => {
     const html = await renderMarkdown('![Ein "Zitat" <b>](https://api.test/a.png)');
     expect(html).not.toContain("<b>");

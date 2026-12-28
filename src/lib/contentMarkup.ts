@@ -2,6 +2,7 @@
  * How the articles' markdown renders links and images, for both body formats.
  */
 import type { MarkedExtension } from "marked";
+import { labelAiImage } from "./aiImage";
 
 /** The shop's click redirect: every affiliate link in an article goes through it. */
 const AFFILIATE = "https://shop.tracht-digital.de/go/";
@@ -28,7 +29,8 @@ export function contentMarkup(lang: "de" | "en" = "de"): MarkedExtension {
         const size = /[?&]size=(\d+)x(\d+)/.exec(href);
         const dimensions = size ? ` width="${size[1]}" height="${size[2]}"` : "";
         const titled = title ? ` title="${attr(title)}"` : "";
-        return `<img src="${attr(href)}" alt="${attr(text)}"${titled}${dimensions} loading="lazy" decoding="async">`;
+        const img = `<img src="${attr(href)}" alt="${attr(text)}"${titled}${dimensions} loading="lazy" decoding="async">`;
+        return labelAiImage(img, href, lang);
       },
     },
   };

@@ -6,6 +6,7 @@
  * for the related/prev-next strips. All in-blog links are prefixed by the
  * current language so DE and EN stay on their own URL space.
  */
+import AiImageLabel from "~/components/AiImageLabel.tsx";
 import Layout from "~/layouts/Layout.astro";
 import RelatedArticles from "~/components/RelatedArticles.astro";
 import ProductSlot from "~/components/ProductSlot.astro";
@@ -221,17 +222,20 @@ const jsonLd = [
             labels={labels}
           />
           {explicitCover && (
-            <img
-              src={explicitCover}
-              alt={cover?.alt ?? post.title}
-              srcset={cover?.srcSet}
-              sizes="(min-width: 64rem) 82rem, 100vw"
-              width={cover?.width ?? 1440}
-              height={cover?.height ?? 960}
-              loading="eager"
-              decoding="async"
-              class="article-cover w-full aspect-[3/2] object-cover mb-7"
-            />
+            <div class="article-cover relative mb-7">
+              <img
+                src={explicitCover}
+                alt={cover?.alt ?? post.title}
+                srcset={cover?.srcSet}
+                sizes="(min-width: 64rem) 82rem, 100vw"
+                width={cover?.width ?? 1440}
+                height={cover?.height ?? 960}
+                loading="eager"
+                decoding="async"
+                class="w-full aspect-[3/2] object-cover"
+              />
+              <AiImageLabel src={explicitCover} lang={lang} />
+            </div>
           )}
         </div>
 

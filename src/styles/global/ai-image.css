@@ -1,0 +1,37 @@
+/* The label on a picture made with AI: readable on any image, quiet next to it. */
+.ai-image {
+  position: relative;
+  display: block;
+}
+.ai-image > img {
+  display: block;
+}
+.ai-image__label {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  z-index: 1;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem;
+  background: rgb(0 0 0 / 0.65);
+  color: #fff;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  pointer-events: none;
+}
+.tds-prose .ai-image {
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.75em 0;
+}
+.tds-prose .ai-image > img {
+  margin: 0;
+}
+/* A picture alone in its paragraph keeps the article's full width (article.css). */
+.article-zoom .tds-prose > p:has(> .ai-image:only-child) .ai-image {
+  width: 100%;
+}

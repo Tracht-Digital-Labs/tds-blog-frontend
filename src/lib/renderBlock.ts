@@ -1,5 +1,6 @@
 import { Marked } from "marked";
 import type { BlogBlock } from "@tracht-digital-labs/tds-shared";
+import { labelAiImage } from "./aiImage";
 import { contentMarkup } from "./contentMarkup";
 import { renderMarkdown } from "./marked";
 
@@ -90,7 +91,7 @@ export async function renderBlockHtml(block: BlogBlock, lang: EmbedLang = "de"):
       return renderMarkdown("```" + (block.lang || "text") + "\n" + block.code + "\n```");
     case "image":
       return block.url
-        ? `<figure><img src="${esc(block.url)}" alt="${esc(block.alt)}" loading="lazy" />${
+        ? `<figure>${labelAiImage(`<img src="${esc(block.url)}" alt="${esc(block.alt)}" loading="lazy" />`, block.url, lang)}${
             block.caption ? `<figcaption>${esc(block.caption)}</figcaption>` : ""
           }</figure>`
         : "";
