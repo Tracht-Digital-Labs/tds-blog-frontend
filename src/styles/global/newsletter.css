@@ -29,3 +29,26 @@
   --tds-focus-ink: var(--color-accent-pink);
   background: rgb(255 255 255 / 0.2);
 }
+.newsletter-legal a { color: inherit; text-decoration: underline; }
+/* Off-screen, not `display: none`: some bots skip hidden fields. */
+.newsletter-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+}
+
+/* The page the mails link to (/newsletter). */
+.newsletter-action {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  max-width: 40rem;
+  line-height: 1.6;
+}
+.newsletter-action__button {
+  min-height: 48px;
+  padding-inline: 1.5rem;
+  background: var(--color-surface-navy);
+  color: #fff;
+}

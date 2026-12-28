@@ -5,8 +5,8 @@ import { EMPTY_FIELDS, buildApplication, type GuestPostFields, type Lang } from 
 
 /**
  * The guest-post application form. Sends to the contact inbox, see
- * `lib/guestPost.ts`. The endpoint resolves the same way as the newsletter
- * signup's: `tds-runtime.json` first, the build-time fallback second.
+ * `lib/guestPost.ts`. The endpoint comes from `tds-runtime.json` first, the
+ * build-time fallback second.
  */
 const CONTACT_API_URL =
   (import.meta.env.PUBLIC_CONTACT_API_URL as string | undefined) ??
