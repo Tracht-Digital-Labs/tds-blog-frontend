@@ -59,7 +59,7 @@ const LABELS = {
 export function buildApplication(
   fields: GuestPostFields,
   lang: Lang,
-): { ok: true; payload: ContactFormData } | { ok: false; invalid: (keyof GuestPostFields)[] } {
+): { ok: true; payload: ContactFormData & { lang: Lang } } | { ok: false; invalid: (keyof GuestPostFields)[] } {
   const l = LABELS[lang];
   const topic = fields.topic.trim();
   const summary = fields.summary.trim();
@@ -103,7 +103,8 @@ export function buildApplication(
     const order = Object.keys(EMPTY_FIELDS) as (keyof GuestPostFields)[];
     return { ok: false, invalid: order.filter((key) => invalid.includes(key)) };
   }
-  return { ok: true, payload: parsed.data };
+  // The schema has no language; the inbox answers in it.
+  return { ok: true, payload: { ...parsed.data, lang } };
 }
 
 export const RULES: Record<Lang, { title: string; body: string }[]> = {

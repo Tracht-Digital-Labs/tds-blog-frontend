@@ -15,6 +15,8 @@ describe("buildApplication", () => {
   it("puts the topic into the subject, so the inbox list shows it", () => {
     const result = buildApplication(complete, "de");
     expect(result.ok && result.payload.subject).toBe("Gastbeitrag: E-Rechnung im Handwerk");
+    // The inbox confirms in this language.
+    expect(result.ok && result.payload.lang).toBe("de");
   });
 
   it("carries website and writing sample in the message, because the inbox has no fields for them", () => {
