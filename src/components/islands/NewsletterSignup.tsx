@@ -151,7 +151,7 @@ export default function NewsletterSignup({ lang }: { lang: "de" | "en" }) {
               margin: "14px 0 0",
             }}
           >
-            {failed ? t[state] : <>{t.legal} <a href={LEGAL_LINKS.privacy}>{t.privacy}</a></>}
+            {failed ? t[state] : <>{t.legal} <a href={`${LEGAL_LINKS.privacy}#newsletter`}>{t.privacy}</a></>}
           </p>
         </div>
       </div>
