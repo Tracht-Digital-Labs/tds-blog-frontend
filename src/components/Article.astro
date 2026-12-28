@@ -238,7 +238,7 @@ const jsonLd = [
         <ReaderTools printHref={printHref} labels={labels} />
 
         <div class="article-zoom mt-4 pb-10">
-          {shortAnswer && <ShortAnswer text={shortAnswer} labels={labels} />}
+          {shortAnswer && <ShortAnswer text={shortAnswer} lang={lang} labels={labels} />}
           {isBlocks ? (
             blkSplit.intro.length > 0 && (
               <BlockRenderer blocks={blkSplit.intro} ads={ads} showAds={showBlockAds} lang={lang} snippets={snippets} dropCap />

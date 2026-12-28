@@ -11,12 +11,13 @@
  * The highlighter is created lazily and cached for the lifetime of
  * the build process.
  */
-import { Marked } from "marked";
+import { Marked, type MarkedExtension } from "marked";
 import {
   createHighlighter,
   type BundledLanguage,
   type Highlighter,
 } from "shiki";
+import { contentMarkup } from "./contentMarkup";
 
 /** Languages pre-loaded into the Shiki highlighter. Anything outside
  *  this list falls back to `text` (mono-spaced, no colours). Extend
@@ -59,8 +60,8 @@ function getHighlighter(): Promise<Highlighter> {
 
 const supported = new Set<string>(SUPPORTED_LANGS);
 
-const blogMarked = new Marked({ async: true });
-blogMarked.use({
+/** Fenced code through Shiki. */
+const highlighting: MarkedExtension = {
   async: true,
   walkTokens: async (token) => {
     if (token.type !== "code") return;
@@ -74,9 +75,14 @@ blogMarked.use({
     (token as { type: string; text: string }).type = "html";
     (token as { type: string; text: string }).text = html;
   },
-});
+};
 
-/** Render markdown to HTML with Shiki-highlighted code blocks. */
-export async function renderMarkdown(body: string): Promise<string> {
-  return blogMarked.parse(body, { async: true });
+const markdown = {
+  de: new Marked(highlighting, contentMarkup("de")),
+  en: new Marked(highlighting, contentMarkup("en")),
+};
+
+/** Render markdown to HTML with Shiki-highlighted code blocks; `lang` is the language of the text. */
+export async function renderMarkdown(body: string, lang: "de" | "en" = "de"): Promise<string> {
+  return markdown[lang].parse(body, { async: true });
 }
