@@ -9,15 +9,16 @@ import type { ArticleLabels } from "./labels";
  */
 interface Props {
   text: string;
+  lang: "de" | "en";
   labels: ArticleLabels;
 }
 
-const { text, labels } = Astro.props;
+const { text, lang, labels } = Astro.props;
 ---
 
 <div class="tds-prose">
   <aside class="tds-callout tds-callout--tip short-answer" aria-label={labels.shortAnswer}>
-    <p><strong>{labels.shortAnswer}:</strong> <Fragment set:html={inline(text)} /></p>
+    <p><strong>{labels.shortAnswer}:</strong> <Fragment set:html={inline(text, lang)} /></p>
   </aside>
 </div>
 

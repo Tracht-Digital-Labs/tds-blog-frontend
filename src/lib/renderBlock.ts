@@ -1,10 +1,13 @@
-import { marked } from "marked";
+import { Marked } from "marked";
 import type { BlogBlock } from "@tracht-digital-labs/tds-shared";
+import { contentMarkup } from "./contentMarkup";
 import { renderMarkdown } from "./marked";
+
+const inlineMarkdown = { de: new Marked(contentMarkup("de")), en: new Marked(contentMarkup("en")) };
 
 /**
  * Build-time renderer for a single non-embed block → HTML. Text fields carry
- * inline markdown (reused via `marked.parseInline`); code blocks go through the
+ * inline markdown (see `inline()`); code blocks go through the
  * shared Shiki `renderMarkdown` so they match the markdown path's highlighting.
  *
  * Embed blocks that need a live component (`adsense`) or snippet resolution
@@ -12,8 +15,8 @@ import { renderMarkdown } from "./marked";
  */
 
 /** Inline markdown (links, emphasis) without a wrapping paragraph. */
-export function inline(md: string): string {
-  return marked.parseInline(md ?? "", { async: false }) as string;
+export function inline(md: string, lang: "de" | "en" = "de"): string {
+  return inlineMarkdown[lang].parseInline(md ?? "", { async: false }) as string;
 }
 
 function esc(s: string): string {
@@ -66,20 +69,20 @@ export type EmbedLang = keyof typeof EMBED_TEXT;
 export async function renderBlockHtml(block: BlogBlock, lang: EmbedLang = "de"): Promise<string> {
   switch (block.type) {
     case "heading":
-      return `<h${block.level} id="${slugify(block.text)}">${inline(block.text)}</h${block.level}>`;
+      return `<h${block.level} id="${slugify(block.text)}">${inline(block.text, lang)}</h${block.level}>`;
     case "paragraph":
-      return block.text.trim() === "" ? "" : `<p>${inline(block.text)}</p>`;
+      return block.text.trim() === "" ? "" : `<p>${inline(block.text, lang)}</p>`;
     case "list": {
       const items = block.items
         .filter((i) => i.trim() !== "")
-        .map((i) => `<li>${inline(i)}</li>`)
+        .map((i) => `<li>${inline(i, lang)}</li>`)
         .join("");
       if (items === "") return "";
       const tag = block.ordered ? "ol" : "ul";
       return `<${tag}>${items}</${tag}>`;
     }
     case "quote":
-      return `<blockquote><p>${inline(block.text)}</p>${
+      return `<blockquote><p>${inline(block.text, lang)}</p>${
         block.cite ? `<cite>${esc(block.cite)}</cite>` : ""
       }</blockquote>`;
     case "code":
@@ -94,7 +97,7 @@ export async function renderBlockHtml(block: BlogBlock, lang: EmbedLang = "de"):
     case "divider":
       return `<hr />`;
     case "callout":
-      return `<div class="tds-callout tds-callout--${block.variant}">${inline(block.text)}</div>`;
+      return `<div class="tds-callout tds-callout--${block.variant}">${inline(block.text, lang)}</div>`;
     case "button":
       return block.href
         ? `<p class="tds-block-button"><a class="btn btn-${block.style}" href="${esc(block.href)}">${esc(block.label || "")}</a></p>`

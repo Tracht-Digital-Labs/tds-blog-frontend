@@ -41,6 +41,9 @@ Decisions, not details:
   nothing. Only the labelling is shared.
 - **Never rebuild an affiliate URL.** `offer.url` already points at the shop's `/go/{id}`; `attributeOffers()` only
   appends surface and slot.
+- **Links to the shop's `/go/` in a text** (an editor's affiliate short link) get `rel="sponsored nofollow noopener"` and
+  a visible "(Anzeige)" in `src/lib/contentMarkup.ts`, for markdown and block bodies alike. The editor cannot switch
+  that off. The same file gives images their size (from `?size=WxH` in the address) and lazy loading.
 
 ### If embedded products render blank
 
