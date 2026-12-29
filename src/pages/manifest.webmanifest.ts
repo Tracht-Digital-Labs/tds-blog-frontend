@@ -18,9 +18,9 @@ export const GET: APIRoute = () =>
         themeColor: "#fafaf7",
         backgroundColor: "#fafaf7",
         icons: [
-          { src: "/icons/icon-192.png", sizes: "192x192", purpose: "any" },
-          { src: "/icons/icon-512.png", sizes: "512x512", purpose: "any" },
-          { src: "/icons/maskable-512.png", sizes: "512x512", purpose: "maskable" },
+          { src: "/app-icons/icon-192.png", sizes: "192x192", purpose: "any" },
+          { src: "/app-icons/icon-512.png", sizes: "512x512", purpose: "any" },
+          { src: "/app-icons/maskable-512.png", sizes: "512x512", purpose: "maskable" },
         ],
         shortcuts: [
           { name: "Aktuelle Themen", url: "/aktuelles" },
