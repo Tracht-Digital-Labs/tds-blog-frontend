@@ -91,7 +91,7 @@ no label, never an invented page count.
     size, sidebar and TOC state go through `tds-shared/prefs` (cookie on `.tracht-digital.de` + account sync); focus
     mode stays per device. Pre-paint restores read `window.__tdsPrefs` first, old `tds-blog-*` keys as fallback.
   - **PWA:** prerendered `manifest.webmanifest.ts` and `sw.js.ts`; `/offline` and `/en/offline` list the last 30 kept
-    articles. Icons in `public/icons/`.
+    articles. Icons in `public/app-icons/`, never `/icons/`: Apache serves that path from its own folder.
 - **Language switch:** `.tds-lang-toggle` from tds-shared (`JournalHeader`, `ArticleSidebar`) and the phone's
   language row take `langHrefs` from `Layout.astro`: this page and its twin (an article's other language), or the
   other home where a page has no twin.
